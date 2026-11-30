@@ -3,6 +3,7 @@ title: "BST 260 Final Project Proposal"
 author: "Yizhi Zhang"
 format: html
 editor: visual
+bibliography: refs.bib
 ---
 
 ## Project Overview
