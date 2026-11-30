@@ -10,6 +10,13 @@ write some R functions to make the analysis easier to repeat.
 
 ### CDC Waterborne Illness Outbreaks
 
+**Motivation**: A previous study looked at drinking water outbreaks in
+the United States from 1971 to 2006 and found that outbreak patterns
+changed over time ([Craun et al. 2010](#ref-Craun2010)). However,
+waterborne outbreaks can also come from other types of water exposure. I
+am interested in looking at different water exposure types and
+understanding how their distribution has changed over time.
+
 **Research Question**: How has the distribution of water exposure types
 among reported waterborne outbreaks changed from 1971 to 2023 in the
 United States?
@@ -47,6 +54,13 @@ stacked bar plots to compare the patterns over time. I will discuss how
 changes in reporting practices may affect the results.
 
 ### CDC Homicide Mortality
+
+**Motivation**: A previous study found that homicide mortality rates
+were different across geographic areas in the United States ([GBD US
+Health Disparities Collaborators 2025](#ref-GBD2025)). Looking at the
+national homicide mortality rate alone may not show these differences.
+Therefore, I want to explore whether the differences in homicide
+mortality rates between states have increased or decreased over time.
 
 **Research Question**: Have differences in homicide mortality rates
 between U.S. states increased or decreased from 2014 to 2024?
@@ -111,4 +125,17 @@ consider when choosing an exposure and an outcome for a descriptive
 analysis?” 4. “Can you review my proposed analysis plan and identify any
 unclear definitions or missing information?” 5. “Can you explain how to
 examine missing values in R?” 6. “What are the limitations of using
-standard deviation to compare differences across states?”
+standard deviation to compare differences across states?” 7. “How can I
+add the reference part in R studio?”
+
+## References
+
+Craun, Gunther F., Joan M. Brunkard, Jonathan S. Yoder, et al. 2010.
+“Causes of Outbreaks Associated with Drinking Water in the United States
+from 1971 to 2006.” *Clinical Microbiology Reviews* 23 (3): 507–28.
+<https://doi.org/10.1128/CMR.00077-09>.
+
+GBD US Health Disparities Collaborators. 2025. “Homicide Rates Across
+County, Race, Ethnicity, Age, and Sex in the US: A Global Burden of
+Disease Study.” *JAMA Network Open* 8 (2): e2462069.
+<https://doi.org/10.1001/jamanetworkopen.2024.62069>.

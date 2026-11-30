@@ -12,6 +12,8 @@ For my final project, I plan to use two CDC datasets: waterborne and cdcmurd. I 
 
 ### CDC Waterborne Illness Outbreaks
 
+**Motivation**: A previous study looked at drinking water outbreaks in the United States from 1971 to 2006 and found that outbreak patterns changed over time [@Craun2010]. However, waterborne outbreaks can also come from other types of water exposure. I am interested in looking at different water exposure types and understanding how their distribution has changed over time.
+
 **Research Question**: How has the distribution of water exposure types among reported waterborne outbreaks changed from 1971 to 2023 in the United States?
 
 **Population and Unit of Analysis**: The dataset contains reported outbreaks in the United States from 1971 to 2023. I will focus on records where primary_mode == "Water", which gives 3,106 records. Each record represents one reported outbreak.
@@ -27,6 +29,8 @@ For my final project, I plan to use two CDC datasets: waterborne and cdcmurd. I 
 **Analysis**: I will calculate the number and percentage of outbreaks for each water exposure type in each decade. Then I will create 100% stacked bar plots to compare the patterns over time. I will discuss how changes in reporting practices may affect the results.
 
 ### CDC Homicide Mortality
+
+**Motivation**: A previous study found that homicide mortality rates were different across geographic areas in the United States [@GBD2025]. Looking at the national homicide mortality rate alone may not show these differences. Therefore, I want to explore whether the differences in homicide mortality rates between states have increased or decreased over time.
 
 **Research Question**: Have differences in homicide mortality rates between U.S. states increased or decreased from 2014 to 2024?
 
@@ -48,4 +52,9 @@ For my final project, I plan to use two CDC datasets: waterborne and cdcmurd. I 
 
 I used ChatGPT (GPT-6) to help brainstorm research questions, understand the datasets, and improve the wording of my proposal.
 
-Prompts used: 1. "Can you help me narrow down changes in water exposure types into a specific and measurable research question?". 2. "Can you help me evaluate whether my research question is clear, specific, and feasible using the available dataset?" 3. "What factors should I consider when choosing an exposure and an outcome for a descriptive analysis?" 4. "Can you review my proposed analysis plan and identify any unclear definitions or missing information?" 5. "Can you explain how to examine missing values in R?" 6. "What are the limitations of using standard deviation to compare differences across states?"
+Prompts used: 1. "Can you help me narrow down changes in water exposure types into a specific and measurable research question?". 2. "Can you help me evaluate whether my research question is clear, specific, and feasible using the available dataset?" 3. "What factors should I consider when choosing an exposure and an outcome for a descriptive analysis?" 4. "Can you review my proposed analysis plan and identify any unclear definitions or missing information?" 5. "Can you explain how to examine missing values in R?" 6. "What are the limitations of using standard deviation to compare differences across states?" 7. "How can I add the reference part in R studio?"
+
+## References
+
+::: {#refs}
+:::

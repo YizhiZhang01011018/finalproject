@@ -74,6 +74,7 @@
 <p>For my final project, I plan to use two CDC datasets: waterborne and cdcmurd. I want to explore patterns in public health data across different regions and time in the United States. I will use R to clean the data, calculate summary statistics, and create plots. I also plan to write some R functions to make the analysis easier to repeat.</p>
 <section class="level3"><h3 id="cdc-waterborne-illness-outbreaks">CDC Waterborne Illness Outbreaks<a class="anchor" aria-label="anchor" href="#cdc-waterborne-illness-outbreaks"></a>
 </h3>
+<p><strong>Motivation</strong>: A previous study looked at drinking water outbreaks in the United States from 1971 to 2006 and found that outbreak patterns changed over time <span class="citation" data-cites="Craun2010">(<a href="#ref-Craun2010" role="doc-biblioref">Craun et al. 2010</a>)</span>. However, waterborne outbreaks can also come from other types of water exposure. I am interested in looking at different water exposure types and understanding how their distribution has changed over time.</p>
 <p><strong>Research Question</strong>: How has the distribution of water exposure types among reported waterborne outbreaks changed from 1971 to 2023 in the United States?</p>
 <p><strong>Population and Unit of Analysis</strong>: The dataset contains reported outbreaks in the United States from 1971 to 2023. I will focus on records where primary_mode == “Water”, which gives 3,106 records. Each record represents one reported outbreak.</p>
 <p><strong>Exposure</strong>: The main exposure is calendar decade, created from the year variable. I will group outbreaks into the 1970s, 1980s, 1990s, 2000s, 2010s, and 2020s. Calendar decade will be treated as a categorical variable.</p>
@@ -83,6 +84,7 @@
 <p><strong>Analysis</strong>: I will calculate the number and percentage of outbreaks for each water exposure type in each decade. Then I will create 100% stacked bar plots to compare the patterns over time. I will discuss how changes in reporting practices may affect the results.</p>
 </section><section class="level3"><h3 id="cdc-homicide-mortality">CDC Homicide Mortality<a class="anchor" aria-label="anchor" href="#cdc-homicide-mortality"></a>
 </h3>
+<p><strong>Motivation</strong>: A previous study found that homicide mortality rates were different across geographic areas in the United States <span class="citation" data-cites="GBD2025">(<a href="#ref-GBD2025" role="doc-biblioref">GBD US Health Disparities Collaborators 2025</a>)</span>. Looking at the national homicide mortality rate alone may not show these differences. Therefore, I want to explore whether the differences in homicide mortality rates between states have increased or decreased over time.</p>
 <p><strong>Research Question</strong>: Have differences in homicide mortality rates between U.S. states increased or decreased from 2014 to 2024?</p>
 <p><strong>Study Population Selection</strong>: I will exclude Washington, D.C. because my research question focuses on differences between the 50 U.S. states. Washington, D.C. is a federal district rather than a state, and it differs from most states in geographic size, population size, and urbanization. These differences may affect its homicide mortality rate and make it less comparable with the states. Since my outcome is the standard deviation of state homicide mortality rates, including D.C. could also affect the results.</p>
 <p><strong>Population and Unit of Analysis</strong>: I will use homicide mortality data for 50 U.S. states from 2014 to 2024. Each original record represents one state in one year. I will calculate summary statistics across states for each year, so the main trend analysis will use yearly summaries.</p>
@@ -94,8 +96,18 @@
 </section><section class="level3"><h3 id="ai-use-disclosure">AI Use Disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
 </h3>
 <p>I used ChatGPT (GPT-6) to help brainstorm research questions, understand the datasets, and improve the wording of my proposal.</p>
-<p>Prompts used: 1. “Can you help me narrow down changes in water exposure types into a specific and measurable research question?”. 2. “Can you help me evaluate whether my research question is clear, specific, and feasible using the available dataset?” 3. “What factors should I consider when choosing an exposure and an outcome for a descriptive analysis?” 4. “Can you review my proposed analysis plan and identify any unclear definitions or missing information?” 5. “Can you explain how to examine missing values in R?” 6. “What are the limitations of using standard deviation to compare differences across states?”</p>
-</section></section><script id="quarto-html-after-body" type="application/javascript">
+<p>Prompts used: 1. “Can you help me narrow down changes in water exposure types into a specific and measurable research question?”. 2. “Can you help me evaluate whether my research question is clear, specific, and feasible using the available dataset?” 3. “What factors should I consider when choosing an exposure and an outcome for a descriptive analysis?” 4. “Can you review my proposed analysis plan and identify any unclear definitions or missing information?” 5. “Can you explain how to examine missing values in R?” 6. “What are the limitations of using standard deviation to compare differences across states?” 7. “How can I add the reference part in R studio?”</p>
+</section></section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Craun2010" class="csl-entry" role="listitem">
+Craun, Gunther F., Joan M. Brunkard, Jonathan S. Yoder, et al. 2010. <span>“Causes of Outbreaks Associated with Drinking Water in the United States from 1971 to 2006.”</span> <em>Clinical Microbiology Reviews</em> 23 (3): 507–28. <a href="https://doi.org/10.1128/CMR.00077-09" class="external-link">https://doi.org/10.1128/CMR.00077-09</a>.
+</div>
+<div id="ref-GBD2025" class="csl-entry" role="listitem">
+GBD US Health Disparities Collaborators. 2025. <span>“Homicide Rates Across County, Race, Ethnicity, Age, and Sex in the US: A Global Burden of Disease Study.”</span> <em>JAMA Network Open</em> 8 (2): e2462069. <a href="https://doi.org/10.1001/jamanetworkopen.2024.62069" class="external-link">https://doi.org/10.1001/jamanetworkopen.2024.62069</a>.
+</div>
+</div>
+</section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
