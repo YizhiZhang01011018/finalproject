@@ -52,7 +52,14 @@ Based on 3,106 reported waterborne outbreaks, I found that:
 - The patterns of recreational water outbreaks varied across geographic regions.
 - The percentage of untreated recreational water outbreaks increased sharply in the West in the 2020s.
 
+![Changes in Water Exposure Types Across Decades](man/figures/waterborne-trends.png)
+
 For more details, please read my [Waterborne Illness Outbreaks Analysis](https://yizhizhang01011018.github.io/finalproject/articles/waterborne-analysis.html).
+
+**Data Source and Reference:**
+
+- [CDC Waterborne Outbreak Data](https://data.cdc.gov/api/v3/views/5xkq-dg7x/query.json)
+- [Craun et al. (2010): Causes of Outbreaks Associated with Drinking Water in the United States from 1971 to 2006](https://doi.org/10.1128/CMR.00077-09)
 
 ### CDC Homicide Mortality
 
