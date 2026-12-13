@@ -535,12 +535,24 @@ e <- ggplot(region_decade_sum,
   geom_line(linewidth = 1) +
   geom_point(size = 2) +
   facet_wrap(~ region, ncol = 2) +
-  labs(
-    title = "Changes in Water Exposure Types by Region",
-    x = "Decade",
-    y = "Percentage of Outbreaks (%)",
-    color = "Water Exposure Type"
-  ) + theme_minimal()
+  labs(title = "Changes in Water Exposure Types by Region",
+       x = "Decade",
+       y = "Percentage of Outbreaks (%)",
+       color = "Exposure Type") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "right",
+    legend.text = element_text(size = 9)
+  ) +
+  scale_color_discrete(
+    labels = c(
+      "Drinking water",
+      "Multiple types",
+      "Other/Environmental",
+      "Treated recreational",
+      "Untreated recreational",
+      "Undetermined water"))
 ggplotly(e, tooltip = c("x", "y", "colour"))
 ```
 

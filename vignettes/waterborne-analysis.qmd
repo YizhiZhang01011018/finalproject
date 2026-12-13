@@ -275,12 +275,24 @@ e <- ggplot(region_decade_sum,
   geom_line(linewidth = 1) +
   geom_point(size = 2) +
   facet_wrap(~ region, ncol = 2) +
-  labs(
-    title = "Changes in Water Exposure Types by Region",
-    x = "Decade",
-    y = "Percentage of Outbreaks (%)",
-    color = "Water Exposure Type"
-  ) + theme_minimal()
+  labs(title = "Changes in Water Exposure Types by Region",
+       x = "Decade",
+       y = "Percentage of Outbreaks (%)",
+       color = "Exposure Type") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "right",
+    legend.text = element_text(size = 9)
+  ) +
+  scale_color_discrete(
+    labels = c(
+      "Drinking water",
+      "Multiple types",
+      "Other/Environmental",
+      "Treated recreational",
+      "Untreated recreational",
+      "Undetermined water"))
 ggplotly(e, tooltip = c("x", "y", "colour"))
 ```
 
@@ -310,15 +322,15 @@ I used ChatGPT (GPT-6.2) to help with this analysis, including refining my resea
 
 **Prompts used:**
 
-1. "How to add website source in markdown file?"
-2. "What is data provenance?"
-3. "How can I include missing values when using the table() function in R?"
-4. "How can I combine water exposure types that contain a semicolon into one category in R?"
-5. "How can I use state.name and state.region in R to group the 50 U.S. states into four geographic regions?"
-6. "How does the match() function work?"
-7. "How to flip the barplot in R?"
-8. "When I hover over a point in my interactive plot, the exposure_type appears twice. How can I remove one of them?"
-9. "Can you help me make my writing more concise while keeping an academic writing style?"
+1.  "How to add website source in markdown file?"
+2.  "What is data provenance?"
+3.  "How can I include missing values when using the table() function in R?"
+4.  "How can I combine water exposure types that contain a semicolon into one category in R?"
+5.  "How can I use state.name and state.region in R to group the 50 U.S. states into four geographic regions?"
+6.  "How does the match() function work?"
+7.  "How to flip the barplot in R?"
+8.  "When I hover over a point in my interactive plot, the exposure_type appears twice. How can I remove one of them?"
+9.  "Can you help me make my writing more concise while keeping an academic writing style?"
 
 ## References
 
