@@ -15,7 +15,13 @@ Depends: R (>= 4.5.0)
 Imports:
     dplyr,
     ggplot2
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Suggests: 
+    knitr,
+    testthat,
+    rmarkdown,
+    pkgdown,
+    plotly,
+    quarto
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
