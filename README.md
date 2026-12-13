@@ -10,8 +10,8 @@ I will use R for data cleaning, summary statistics,and data visualization.
 ### CDC Waterborne Illness Outbreaks
 
 I want to study how the distribution of different water exposure types among reported waterborne
-outbreaks has changed in the United States from 1971 to 2023. I will calculate the number and
-percentage of outbreaks by decade and use bar plots to compare the patterns over time.
+outbreaks has changed in the United States from 1971 to 2023. I compare the number and percentage of 
+outbreaks across decades and explore whether these patterns differ across four U.S. geographic regions.
 
 ### CDC Homicide Mortality
 
