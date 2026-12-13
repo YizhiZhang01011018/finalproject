@@ -2,9 +2,16 @@
 
 ## Project Overview
 
-In this project, I will analyze two CDC datasets to study changes in
-public health patterns over time. I will use R for data cleaning,
-summary statistics,and data visualization.
+Welcome to my BST 260 final project!
+
+This project explores changes in public health patterns over time using
+two publicly available CDC datasets. I focus on waterborne illness
+outbreaks and differences in homicide mortality rates across U.S.
+states.
+
+I use R for data cleaning, summary statistics, and interactive data
+visualization. Through this website, I hope to share my findings and
+help visitors better understand these public health patterns.
 
 ## Project Objectives
 
@@ -23,11 +30,24 @@ the 50 U.S. states have increased or decreased from 2014 to 2024. I will
 calculate SD and IQR for each year and use line plots to show the
 changes over time.
 
-## Project Proposal
+## Explore the Project
 
-More details about my research questions and analysis plans can be found
-in my [Project
-Proposal](https://yizhizhang01011018.github.io/finalproject/articles/proposal.html).
+If you are interested in learning more about this project, you can
+explore the following pages:
+
+- [Project
+  Proposal](https://yizhizhang01011018.github.io/finalproject/articles/proposal.html):
+  Research questions, data sources, and analysis plans.
+
+- [Waterborne Illness Outbreaks
+  Analysis](https://yizhizhang01011018.github.io/finalproject/articles/waterborne-analysis.html):
+  Changes in water exposure types from 1971 to 2023.
+
+- **Homicide Mortality Analysis:** Coming soon.
+
+You can also use the Articles menu at the top of this website to access
+the full analyses, including R code, interactive figures, findings, and
+discussions.
 
 ------------------------------------------------------------------------
 
