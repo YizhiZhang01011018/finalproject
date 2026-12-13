@@ -308,7 +308,17 @@ This analysis shows that the distribution of reported waterborne outbreaks chang
 
 I used ChatGPT (GPT-6.2) to help with this analysis, including refining my research question, understanding R functions, improving data visualizations, and revising my writing.
 
-**Prompts used:** 1. " How to add website source in markdown file?" 2. " What is data provenance?" 3. “ How can I include missing values when using the table() function in R?” 4.“ How can I combine water exposure types that contain a semicolon into one category in R?” 5.“ How can I use state.name and state.region in R to group the 50 U.S. states into four geographic regions?” 6.“ How does the match() function work?” “ How to flip the barplot in R?" 7.“ When I hover over a point in my interactive plot, the exposure_type appears twice. How can I remove one of them?” 8.“ Can you help me make my writing more concise while keeping an academic writing style?”
+**Prompts used:**
+
+1. "How to add website source in markdown file?"
+2. "What is data provenance?"
+3. "How can I include missing values when using the table() function in R?"
+4. "How can I combine water exposure types that contain a semicolon into one category in R?"
+5. "How can I use state.name and state.region in R to group the 50 U.S. states into four geographic regions?"
+6. "How does the match() function work?"
+7. "How to flip the barplot in R?"
+8. "When I hover over a point in my interactive plot, the exposure_type appears twice. How can I remove one of them?"
+9. "Can you help me make my writing more concise while keeping an academic writing style?"
 
 ## References
 

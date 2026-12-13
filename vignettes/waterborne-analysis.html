@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Yizhi Zhang">
+
+<title>Changes in Water Exposure Types from 1971 to 2023</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="waterborne-analysis_files/libs/clipboard/clipboard.min.js"></script>
+<script src="waterborne-analysis_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="waterborne-analysis_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="waterborne-analysis_files/libs/quarto-html/popper.min.js"></script>
+<script src="waterborne-analysis_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="waterborne-analysis_files/libs/quarto-html/anchor.min.js"></script>
+<link href="waterborne-analysis_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="waterborne-analysis_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="waterborne-analysis_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="waterborne-analysis_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="waterborne-analysis_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="waterborne-analysis_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="waterborne-analysis_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="waterborne-analysis_files/libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="waterborne-analysis_files/libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="waterborne-analysis_files/libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="waterborne-analysis_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="waterborne-analysis_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="waterborne-analysis_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="waterborne-analysis_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Changes in Water Exposure Types from 1971 to 2023</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Yizhi Zhang </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="abstract" class="level2">
+<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
+<p>This analysis examines how water exposure patterns among 3,106 reported waterborne outbreaks changed from 1971 to 2023 using CDC data. I compare the percentages of different water exposure types across decades and geographic regions. The percentage of drinking water outbreaks decreased from about 84% in the 1970s to 29% in the 2020s, while treated recreational water became the most common exposure type in the last three decades. The results also show differences in recreational water outbreak patterns across the four regions.</p>
+</section>
+<section id="background-and-motivation" class="level2">
+<h2 class="anchored" data-anchor-id="background-and-motivation">Background and Motivation</h2>
+<p>A previous study examined drinking water outbreaks in the United States from 1971 to 2006 and found that outbreak patterns changed over time <span class="citation" data-cites="Craun2010">(<a href="#ref-Craun2010" role="doc-biblioref">Craun et al. 2010</a>)</span>. However, drinking water is not the only source of waterborne outbreaks. Other types of water exposure, such as treated and untreated recreational water, can also lead to outbreaks. I am interested in whether some water exposure types have become more or less common over time. Since the dataset covers more than 50 years, I think it would be interesting to compare the patterns across different decades instead of only looking at the overall number of outbreaks. This analysis may help us better understand how the patterns of reported waterborne outbreaks have changed in the United States.</p>
+</section>
+<section id="research-question" class="level2">
+<h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
+<p>How has the distribution of water exposure types among reported waterborne outbreaks changed from 1971 to 2023 in the United States?</p>
+</section>
+<section id="data-provenance" class="level2">
+<h2 class="anchored" data-anchor-id="data-provenance">Data Provenance</h2>
+<p>The data used in this analysis come from the Centers for Disease Control and Prevention (CDC). I use the <code>waterborne</code> dataset from the BST 260 course package (<code>bst260project</code>), which is now included in my <code>finalproject</code> package.</p>
+<p>The dataset contains information on waterborne and foodborne illness events. It is stored as a list with 66713 records in the <code>data/waterborne.rda</code> file. The original data source is the <a href="https://data.cdc.gov/api/v3/views/5xkq-dg7x/query.json">CDC Open Data API</a>. For this analysis, I use the version of the dataset provided in the course package.</p>
+</section>
+<section id="data-description-and-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="data-description-and-preparation">Data Description and Preparation</h2>
+<section id="load-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="load-the-data">Load the Data</h3>
+<p>The original dataset is stored as a list. I first load the dataset and combine the records into a data frame to make the data easier to work with.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(finalproject)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"waterborne"</span>, <span class="at">package =</span> <span class="st">"finalproject"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>waterborne_data <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(waterborne)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(waterborne_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 66713    23</code></pre>
+</div>
+</div>
+<p>After combining the records, the dataset contains 66713 observations and 23 variables. The dataset includes information on different types of outbreaks. Since I am only interested in waterborne outbreaks, I need to select the records related to water.</p>
+</section>
+<section id="study-population" class="level3">
+<h3 class="anchored" data-anchor-id="study-population">Study Population</h3>
+<p>Since my research question focuses on waterborne outbreaks, I only include records where the primary mode of transmission is water.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>waterborne_only <span class="ot">&lt;-</span> waterborne_data <span class="sc">%&gt;%</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(primary_mode <span class="sc">==</span> <span class="st">"Water"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(waterborne_only)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3106</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(waterborne_only<span class="sc">$</span>year, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "1971" "2023"</code></pre>
+</div>
+</div>
+<p>After filtering the data, there are 3106 reported waterborne outbreaks from 1971 to 2023. Each record represents one reported outbreak, rather than one individual with a waterborne illness. The main analysis includes all reported waterborne outbreaks in the dataset, while the regional analysis is restricted to the 50 U.S. states.</p>
+</section>
+<section id="variables-of-interest" class="level3">
+<h3 class="anchored" data-anchor-id="variables-of-interest">Variables of Interest</h3>
+<p>The main exposure variable is calendar decade, which is created from the <code>year</code> variable. I will group the outbreaks into six decades from the 1970s to the 2020s. The outcome variable is water exposure type (<code>water_exposure</code>). I want to compare the percentage of outbreaks for each water exposure type across different decades. I will also use the <code>state</code> variable to explore whether the patterns are different across geographic regions.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(waterborne_only[, <span class="fu">c</span>(<span class="st">"year"</span>, <span class="st">"water_exposure"</span>, <span class="st">"state"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [3,106 × 3] (S3: tbl_df/tbl/data.frame)
+ $ year          : chr [1:3106] "1971" "1971" "1971" "1971" ...
+ $ water_exposure: chr [1:3106] "Drinking water" "Drinking water" "Drinking water" "Drinking water" ...
+ $ state         : chr [1:3106] "California" "Alabama" "Arkansas" "Missouri" ...</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(waterborne_only<span class="sc">$</span>water_exposure, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+                                               Drinking water 
+                                                         1256 
+                     Drinking water;Other/Environmental water 
+                                                           11 
+                 Drinking water;Recreational water -- treated 
+                                                           14 
+                            Drinking water;Undetermined water 
+                                                            5 
+                                    Other/Environmental water 
+                                                          180 
+      Other/Environmental water;Recreational water -- treated 
+                                                            1 
+                                Recreational water -- treated 
+                                                         1085 
+Recreational water -- treated;Recreational water -- untreated 
+                                                            1 
+                              Recreational water -- untreated 
+                                                          361 
+                                           Undetermined water 
+                                                          192 </code></pre>
+</div>
+</div>
+</section>
+<section id="missing-data" class="level3">
+<h3 class="anchored" data-anchor-id="missing-data">Missing Data</h3>
+<p>Before preparing the variables for the analysis, I check for missing values in the three variables of interest.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(waterborne_only<span class="sc">$</span>year))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(waterborne_only<span class="sc">$</span>water_exposure))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(waterborne_only<span class="sc">$</span>state))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="sc">!</span>(waterborne_only<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">1971</span><span class="sc">:</span><span class="dv">2023</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(waterborne_only<span class="sc">$</span>water_exposure <span class="sc">==</span> <span class="st">""</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(waterborne_only<span class="sc">$</span>state <span class="sc">==</span> <span class="st">""</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p>There are no missing or empty values in the three variables of interest. All years are also within the range of 1971 to 2023. Therefore, I keep all 3,106 outbreaks for the main analysis. Also, I will keep “Undetermined water” as a separate category because it is recorded as a water exposure type in the original dataset.</p>
+</section>
+<section id="variable-preparation" class="level3">
+<h3 class="anchored" data-anchor-id="variable-preparation">Variable Preparation</h3>
+<p><strong>Calendar Decade</strong></p>
+<p>Since the <code>year</code> variable is stored as a character variable, I need to convert it to numeric. I create a new variable called <code>decade</code> to group the outbreaks into six decades.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>waterborne_only <span class="ot">&lt;-</span> waterborne_only <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">as.numeric</span>(year),</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">decade =</span> <span class="fu">floor</span>(year <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">*</span> <span class="dv">10</span>)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(waterborne_only<span class="sc">$</span>decade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+1970 1980 1990 2000 2010 2020 
+ 296  453  347  604 1037  369 </code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>waterborne_only <span class="ot">&lt;-</span> waterborne_only <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">decade =</span> <span class="fu">factor</span>(</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>      decade,</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">seq</span>(<span class="dv">1970</span>, <span class="dv">2020</span>, <span class="at">by =</span> <span class="dv">10</span>),</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1970s"</span>, <span class="st">"1980s"</span>, <span class="st">"1990s"</span>,</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"2000s"</span>, <span class="st">"2010s"</span>, <span class="st">"2020s"</span>)))</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(waterborne_only<span class="sc">$</span>decade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+1970s 1980s 1990s 2000s 2010s 2020s 
+  296   453   347   604  1037   369 </code></pre>
+</div>
+</div>
+<p>The 1970s only include data from 1971 to 1979, and the 2020s only include data from 2020 to 2023. Since these two decades are not complete, I will mainly use percentages instead of counts when comparing water exposure patterns across decades.</p>
+<p><strong>Water Exposure Type</strong></p>
+<p>I noticed that some outbreaks have more than one water exposure type in the original dataset. I group these outbreaks into a new category called “Multiple exposure types” so that each outbreak is only counted once. The other five categories remain the same.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>waterborne_only <span class="ot">&lt;-</span> waterborne_only <span class="sc">%&gt;%</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">exposure_type =</span> <span class="fu">ifelse</span>(</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">grepl</span>(<span class="st">";"</span>, water_exposure),</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Multiple exposure types"</span>,water_exposure))</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(waterborne_only<span class="sc">$</span>exposure_type)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+                 Drinking water         Multiple exposure types 
+                           1256                              32 
+      Other/Environmental water   Recreational water -- treated 
+                            180                            1085 
+Recreational water -- untreated              Undetermined water 
+                            361                             192 </code></pre>
+</div>
+</div>
+<p>After grouping the outbreaks with multiple water exposure types, there are six categories. 32 outbreaks are included in the multiple exposure types category.</p>
+<p><strong>Geographic Region</strong></p>
+<p>I also want to explore whether water exposure patterns are different across geographic regions. Before grouping the states into regions, I check whether all locations in the dataset belong to the 50 U.S. states.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>waterborne_only <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>(state <span class="sc">%in%</span> state.name)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(state)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 2
+  state                                n
+  &lt;chr&gt;                            &lt;int&gt;
+1 District of Columbia                 2
+2 Guam                                 2
+3 Multistate                           3
+4 Northern Mariana Islands             1
+5 Puerto Rico                         15
+6 Republic of Palau                    1
+7 Republic of the Marshall Islands     1
+8 Virgin Islands                       2</code></pre>
+</div>
+</div>
+<p>There are 27 outbreaks that are not assigned to one of the 50 U.S. states. Since I want to compare water exposure patterns across four U.S. regions, I exclude these records from the regional analysis. However, I still keep all 3,106 outbreaks for the main analysis.</p>
+<p>I use <code>state.name</code> and <code>state.region</code> in R to group the states into four geographic regions.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>waterborne_region <span class="ot">&lt;-</span> waterborne_only <span class="sc">%&gt;%</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(state <span class="sc">%in%</span> state.name) <span class="sc">%&gt;%</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">region =</span> state.region[<span class="fu">match</span>(state, state.name)])</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(waterborne_region<span class="sc">$</span>region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Northeast         South North Central          West 
+          660           833           938           648 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(waterborne_region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3079</code></pre>
+</div>
+</div>
+<p>After grouping the states into four regions, there are 3,079 outbreaks available for the regional analysis.</p>
+</section>
+</section>
+<section id="descriptive-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="descriptive-statistics">Descriptive Statistics</h2>
+<section id="distribution-of-water-exposure-types" class="level3">
+<h3 class="anchored" data-anchor-id="distribution-of-water-exposure-types">Distribution of Water Exposure Types</h3>
+<p>First,I look at the overall distribution of water exposure types among the 3,106 waterborne outbreaks. I calculate the number and percentage of outbreaks for each category.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>exposure_sum <span class="ot">&lt;-</span> waterborne_only <span class="sc">%&gt;%</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(exposure_type) <span class="sc">%&gt;%</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>))</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>exposure_sum</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  exposure_type                       n percentage
+  &lt;chr&gt;                           &lt;int&gt;      &lt;dbl&gt;
+1 Drinking water                   1256      40.4 
+2 Multiple exposure types            32       1.03
+3 Other/Environmental water         180       5.8 
+4 Recreational water -- treated    1085      34.9 
+5 Recreational water -- untreated   361      11.6 
+6 Undetermined water                192       6.18</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(exposure_sum,</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> exposure_type, <span class="at">y =</span> percentage)) <span class="sc">+</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"lightblue"</span>) <span class="sc">+</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribution of Water Exposure Types"</span>,</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Water Exposure Type"</span>,</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Percentage of Outbreaks (%)"</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span><span class="fu">theme_minimal</span>()</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-7d7e65bae2066273a6e3" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-7d7e65bae2066273a6e3">{"x":{"data":[{"orientation":"h","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[0,0,0,0,0,0],"x":[40.439999999999998,1.03,5.7999999999999998,34.93,11.619999999999999,6.1799999999999997],"y":[1,2,3,4,5,6],"text":["exposure_type: Drinking water<br />percentage: 40.44","exposure_type: Multiple exposure types<br />percentage:  1.03","exposure_type: Other/Environmental water<br />percentage:  5.80","exposure_type: Recreational water -- treated<br />percentage: 34.93","exposure_type: Recreational water -- untreated<br />percentage: 11.62","exposure_type: Undetermined water<br />percentage:  6.18"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(173,216,230,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":206.75799086757993},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Distribution of Water Exposure Types","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-2.0219999999999998,42.461999999999996],"tickmode":"array","ticktext":["0","10","20","30","40"],"tickvals":[0,10,20,30,40],"categoryorder":"array","categoryarray":["0","10","20","30","40"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Percentage of Outbreaks (%)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["Drinking water","Multiple exposure types","Other/Environmental water","Recreational water -- treated","Recreational water -- untreated","Undetermined water"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["Drinking water","Multiple exposure types","Other/Environmental water","Recreational water -- treated","Recreational water -- untreated","Undetermined water"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Water Exposure Type","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"d45c6712628b":{"x":{},"y":{},"type":"bar"}},"cur_data":"d45c6712628b","visdat":{"d45c6712628b":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>From the plot, we can see that drinking water is the most common exposure type (40.44%), followed by treated recreational water (34.93%). These two types make up about 75% of all reported outbreaks. Multiple exposure types is the least common category, accounting for only 1.03% of the reported outbreaks.</p>
+</section>
+<section id="distribution-of-outbreaks-by-decade" class="level3">
+<h3 class="anchored" data-anchor-id="distribution-of-outbreaks-by-decade">Distribution of Outbreaks by Decade</h3>
+<p>Next, I look at the distribution of reported waterborne outbreaks across the six decades.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>decade_sum <span class="ot">&lt;-</span> waterborne_only <span class="sc">%&gt;%</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(decade) <span class="sc">%&gt;%</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(decade_sum, <span class="fu">aes</span>(<span class="at">x =</span> decade, <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"lightblue"</span>) <span class="sc">+</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Number of Reported Outbreaks by Decade"</span>,</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Decade"</span>,</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Outbreaks"</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-7103680646d124b80b1b" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-7103680646d124b80b1b">{"x":{"data":[{"orientation":"v","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[0,0,0,0,0,0],"x":[1,2,3,4,5,6],"y":[296,453,347,604,1037,369],"text":["decade: 1970s<br />n:  296","decade: 1980s<br />n:  453","decade: 1990s<br />n:  347","decade: 2000s<br />n:  604","decade: 2010s<br />n: 1037","decade: 2020s<br />n:  369"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(173,216,230,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":48.949771689497723},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Number of Reported Outbreaks by Decade","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["1970s","1980s","1990s","2000s","2010s","2020s"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["1970s","1980s","1990s","2000s","2010s","2020s"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Decade","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-51.850000000000001,1088.8499999999999],"tickmode":"array","ticktext":["0","250","500","750","1000"],"tickvals":[0,250.00000000000003,500,750,999.99999999999989],"categoryorder":"array","categoryarray":["0","250","500","750","1000"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Number of Outbreaks","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"d45c5dbc95a4":{"x":{},"y":{},"type":"bar"}},"cur_data":"d45c5dbc95a4","visdat":{"d45c5dbc95a4":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>From the plot, we can see that the 2010s have the largest number of reported outbreaks, with 1,037 outbreaks. However, the 1970s and 2020s do not cover a full ten-year period, so it is difficult to directly compare their counts with those of other decades.</p>
+</section>
+<section id="distribution-of-outbreaks-by-geographic-region" class="level3">
+<h3 class="anchored" data-anchor-id="distribution-of-outbreaks-by-geographic-region">Distribution of Outbreaks by Geographic Region</h3>
+<p>Then, I look at the distribution of reported outbreaks across the four geographic regions. This part of the analysis includes 3,079 outbreaks from the 50 U.S. states.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>region_sum <span class="ot">&lt;-</span> waterborne_region <span class="sc">%&gt;%</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>))</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(region_sum, <span class="fu">aes</span>(<span class="at">x =</span> region, <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"lightblue"</span>) <span class="sc">+</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Reported Outbreaks by Region"</span>,</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Geographic Region"</span>,</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Outbreaks"</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-0e3aafb8fde4f8b80074" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-0e3aafb8fde4f8b80074">{"x":{"data":[{"orientation":"v","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036],"base":[0,0,0,0],"x":[1,2,3,4],"y":[660,833,938,648],"text":["region: Northeast<br />n: 660","region: South<br />n: 833","region: North Central<br />n: 938","region: West<br />n: 648"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(173,216,230,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":43.105022831050235},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Reported Outbreaks by Region","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,4.5999999999999996],"tickmode":"array","ticktext":["Northeast","South","North Central","West"],"tickvals":[1,2,3,4],"categoryorder":"array","categoryarray":["Northeast","South","North Central","West"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Geographic Region","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-46.900000000000006,984.89999999999998],"tickmode":"array","ticktext":["0","250","500","750"],"tickvals":[0,249.99999999999997,500,750],"categoryorder":"array","categoryarray":["0","250","500","750"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Number of Outbreaks","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"d45c4f10d15b":{"x":{},"y":{},"type":"bar"}},"cur_data":"d45c4f10d15b","visdat":{"d45c4f10d15b":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>From the plot, we can see that the North Central region has the largest number of reported outbreaks, followed by the South. The Northeast and West have similar numbers of reported outbreaks. However, the number of outbreaks may also be related to population size and reporting practices in each region.</p>
+</section>
+</section>
+<section id="analysis-and-results" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-and-results">Analysis and Results</h2>
+<section id="changes-in-water-exposure-types-across-decades" class="level3">
+<h3 class="anchored" data-anchor-id="changes-in-water-exposure-types-across-decades">Changes in Water Exposure Types Across Decades</h3>
+<p>To answer my main research question, I calculate the percentage of each water exposure type within each decade. I use percentages instead of counts because the total number of reported outbreaks is different across decades.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>decade_exposure_sum <span class="ot">&lt;-</span> waterborne_only <span class="sc">%&gt;%</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">exposure_type =</span> <span class="fu">factor</span>(exposure_type)) <span class="sc">%&gt;%</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(decade, exposure_type, <span class="at">.drop =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(decade) <span class="sc">%&gt;%</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(decade_exposure_sum,</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">x =</span> decade, <span class="at">y =</span> percentage,</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>                <span class="at">color =</span> exposure_type,</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>                <span class="at">group =</span> exposure_type)) <span class="sc">+</span></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Changes in Water Exposure Types Across Decades"</span>,</span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Decade"</span>,</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Percentage of Outbreaks (%)"</span>,</span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Water Exposure Type"</span></span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span><span class="fu">theme_minimal</span>()</span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(d, <span class="at">tooltip =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"colour"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-541a35492549b781f2d6" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-541a35492549b781f2d6">{"x":{"data":[{"x":[1,2,3,4,5,6],"y":[83.780000000000001,62.689999999999998,41.789999999999999,25.329999999999998,30.859999999999999,28.73],"text":["decade: 1970s<br />percentage: 83.78<br />exposure_type: Drinking water","decade: 1980s<br />percentage: 62.69<br />exposure_type: Drinking water","decade: 1990s<br />percentage: 41.79<br />exposure_type: Drinking water","decade: 2000s<br />percentage: 25.33<br />exposure_type: Drinking water","decade: 2010s<br />percentage: 30.86<br />exposure_type: Drinking water","decade: 2020s<br />percentage: 28.73<br />exposure_type: Drinking water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(248,118,109,1)","dash":"solid"},"hoveron":"points","name":"Drinking water","legendgroup":"Drinking water","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(248,118,109,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[0,0,0,0,0.19,8.1300000000000008],"text":["decade: 1970s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1980s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1990s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2000s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2010s<br />percentage:  0.19<br />exposure_type: Multiple exposure types","decade: 2020s<br />percentage:  8.13<br />exposure_type: Multiple exposure types"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(183,159,0,1)","dash":"solid"},"hoveron":"points","name":"Multiple exposure types","legendgroup":"Multiple exposure types","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(183,159,0,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(183,159,0,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[9.1199999999999992,3.75,2.8799999999999999,5.46,7.3300000000000001,4.6100000000000003],"text":["decade: 1970s<br />percentage:  9.12<br />exposure_type: Other/Environmental water","decade: 1980s<br />percentage:  3.75<br />exposure_type: Other/Environmental water","decade: 1990s<br />percentage:  2.88<br />exposure_type: Other/Environmental water","decade: 2000s<br />percentage:  5.46<br />exposure_type: Other/Environmental water","decade: 2010s<br />percentage:  7.33<br />exposure_type: Other/Environmental water","decade: 2020s<br />percentage:  4.61<br />exposure_type: Other/Environmental water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,186,56,1)","dash":"solid"},"hoveron":"points","name":"Other/Environmental water","legendgroup":"Other/Environmental water","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,186,56,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,186,56,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[3.04,24.059999999999999,33.43,52.149999999999999,40.020000000000003,32.789999999999999],"text":["decade: 1970s<br />percentage:  3.04<br />exposure_type: Recreational water -- treated","decade: 1980s<br />percentage: 24.06<br />exposure_type: Recreational water -- treated","decade: 1990s<br />percentage: 33.43<br />exposure_type: Recreational water -- treated","decade: 2000s<br />percentage: 52.15<br />exposure_type: Recreational water -- treated","decade: 2010s<br />percentage: 40.02<br />exposure_type: Recreational water -- treated","decade: 2020s<br />percentage: 32.79<br />exposure_type: Recreational water -- treated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,191,196,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- treated","legendgroup":"Recreational water -- treated","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,191,196,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,191,196,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[1.01,7.2800000000000002,19.879999999999999,14.9,11.19,13.550000000000001],"text":["decade: 1970s<br />percentage:  1.01<br />exposure_type: Recreational water -- untreated","decade: 1980s<br />percentage:  7.28<br />exposure_type: Recreational water -- untreated","decade: 1990s<br />percentage: 19.88<br />exposure_type: Recreational water -- untreated","decade: 2000s<br />percentage: 14.90<br />exposure_type: Recreational water -- untreated","decade: 2010s<br />percentage: 11.19<br />exposure_type: Recreational water -- untreated","decade: 2020s<br />percentage: 13.55<br />exposure_type: Recreational water -- untreated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(97,156,255,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- untreated","legendgroup":"Recreational water -- untreated","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(97,156,255,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(97,156,255,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[3.04,2.21,2.02,2.1499999999999999,10.41,12.199999999999999],"text":["decade: 1970s<br />percentage:  3.04<br />exposure_type: Undetermined water","decade: 1980s<br />percentage:  2.21<br />exposure_type: Undetermined water","decade: 1990s<br />percentage:  2.02<br />exposure_type: Undetermined water","decade: 2000s<br />percentage:  2.15<br />exposure_type: Undetermined water","decade: 2010s<br />percentage: 10.41<br />exposure_type: Undetermined water","decade: 2020s<br />percentage: 12.20<br />exposure_type: Undetermined water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(245,100,227,1)","dash":"solid"},"hoveron":"points","name":"Undetermined water","legendgroup":"Undetermined water","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(245,100,227,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(245,100,227,1)"}},"frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Changes in Water Exposure Types Across Decades","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["1970s","1980s","1990s","2000s","2010s","2020s"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["1970s","1980s","1990s","2000s","2010s","2020s"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Decade","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-4.1890000000000001,87.968999999999994],"tickmode":"array","ticktext":["0","20","40","60","80"],"tickvals":[0,20,40,59.999999999999993,80],"categoryorder":"array","categoryarray":["0","20","40","60","80"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Percentage of Outbreaks (%)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"Water Exposure Type","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"d45c4dcf6d2":{"x":{},"y":{},"colour":{},"type":"scatter"},"d45c46d0577c":{"x":{},"y":{},"colour":{}}},"cur_data":"d45c4dcf6d2","visdat":{"d45c4dcf6d2":["function (y) ","x"],"d45c46d0577c":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>The percentage of drinking water outbreaks decreased from about 84% in the 1970s to 29% in the 2020s. In contrast, treated recreational water increased from 3% to 52% between the 1970s and 2000s and remained the most common exposure type in the last three decades. I also noticed that undetermined water and multiple exposure types became more common in recent decades.</p>
+</section>
+<section id="changes-in-water-exposure-types-across-geographic-regions-and-decades" class="level3">
+<h3 class="anchored" data-anchor-id="changes-in-water-exposure-types-across-geographic-regions-and-decades">Changes in Water Exposure Types Across Geographic Regions and Decades</h3>
+<p>I also want to see whether the changes in water exposure types over time are similar across the four geographic regions.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>region_decade_sum <span class="ot">&lt;-</span> waterborne_region <span class="sc">%&gt;%</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">exposure_type =</span> <span class="fu">factor</span>(exposure_type)) <span class="sc">%&gt;%</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(region, decade, exposure_type, <span class="at">.drop =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region, decade) <span class="sc">%&gt;%</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(region_decade_sum,</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">x =</span> decade, <span class="at">y =</span> percentage,</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>                <span class="at">color =</span> exposure_type,</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>                <span class="at">group =</span> exposure_type)) <span class="sc">+</span></span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> region, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Changes in Water Exposure Types by Region"</span>,</span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Decade"</span>,</span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Percentage of Outbreaks (%)"</span>,</span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Water Exposure Type"</span></span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(e, <span class="at">tooltip =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"colour"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-7409cace66184aa9b5c2" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-7409cace66184aa9b5c2">{"x":{"data":[{"x":[1,2,3,4,5,6],"y":[85.450000000000003,66.430000000000007,45.880000000000003,36,42.770000000000003,43.899999999999999],"text":["decade: 1970s<br />percentage: 85.45<br />exposure_type: Drinking water","decade: 1980s<br />percentage: 66.43<br />exposure_type: Drinking water","decade: 1990s<br />percentage: 45.88<br />exposure_type: Drinking water","decade: 2000s<br />percentage: 36.00<br />exposure_type: Drinking water","decade: 2010s<br />percentage: 42.77<br />exposure_type: Drinking water","decade: 2020s<br />percentage: 43.90<br />exposure_type: Drinking water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(248,118,109,1)","dash":"solid"},"hoveron":"points","name":"Drinking water","legendgroup":"Drinking water","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(248,118,109,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[80.329999999999998,66.219999999999999,43.100000000000001,27.329999999999998,38.439999999999998,32.880000000000003],"text":["decade: 1970s<br />percentage: 80.33<br />exposure_type: Drinking water","decade: 1980s<br />percentage: 66.22<br />exposure_type: Drinking water","decade: 1990s<br />percentage: 43.10<br />exposure_type: Drinking water","decade: 2000s<br />percentage: 27.33<br />exposure_type: Drinking water","decade: 2010s<br />percentage: 38.44<br />exposure_type: Drinking water","decade: 2020s<br />percentage: 32.88<br />exposure_type: Drinking water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(248,118,109,1)","dash":"solid"},"hoveron":"points","name":"Drinking water","legendgroup":"Drinking water","showlegend":false,"xaxis":"x2","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(248,118,109,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[80,38.460000000000001,36.280000000000001,14.869999999999999,23.75,30.399999999999999],"text":["decade: 1970s<br />percentage: 80.00<br />exposure_type: Drinking water","decade: 1980s<br />percentage: 38.46<br />exposure_type: Drinking water","decade: 1990s<br />percentage: 36.28<br />exposure_type: Drinking water","decade: 2000s<br />percentage: 14.87<br />exposure_type: Drinking water","decade: 2010s<br />percentage: 23.75<br />exposure_type: Drinking water","decade: 2020s<br />percentage: 30.40<br />exposure_type: Drinking water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(248,118,109,1)","dash":"solid"},"hoveron":"points","name":"Drinking water","legendgroup":"Drinking water","showlegend":false,"xaxis":"x","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(248,118,109,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[85.230000000000004,71.129999999999995,42.049999999999997,26.32,20.989999999999998,3.7000000000000002],"text":["decade: 1970s<br />percentage: 85.23<br />exposure_type: Drinking water","decade: 1980s<br />percentage: 71.13<br />exposure_type: Drinking water","decade: 1990s<br />percentage: 42.05<br />exposure_type: Drinking water","decade: 2000s<br />percentage: 26.32<br />exposure_type: Drinking water","decade: 2010s<br />percentage: 20.99<br />exposure_type: Drinking water","decade: 2020s<br />percentage:  3.70<br />exposure_type: Drinking water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(248,118,109,1)","dash":"solid"},"hoveron":"points","name":"Drinking water","legendgroup":"Drinking water","showlegend":false,"xaxis":"x2","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(248,118,109,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[0,0,0,0,1.26,7.3200000000000003],"text":["decade: 1970s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1980s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1990s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2000s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2010s<br />percentage:  1.26<br />exposure_type: Multiple exposure types","decade: 2020s<br />percentage:  7.32<br />exposure_type: Multiple exposure types"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(183,159,0,1)","dash":"solid"},"hoveron":"points","name":"Multiple exposure types","legendgroup":"Multiple exposure types","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(183,159,0,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(183,159,0,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[0,0,0,0,0,5.4800000000000004],"text":["decade: 1970s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1980s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1990s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2000s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2010s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2020s<br />percentage:  5.48<br />exposure_type: Multiple exposure types"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(183,159,0,1)","dash":"solid"},"hoveron":"points","name":"Multiple exposure types","legendgroup":"Multiple exposure types","showlegend":false,"xaxis":"x2","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(183,159,0,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(183,159,0,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[0,0,0,0,0,9.5999999999999996],"text":["decade: 1970s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1980s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1990s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2000s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2010s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2020s<br />percentage:  9.60<br />exposure_type: Multiple exposure types"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(183,159,0,1)","dash":"solid"},"hoveron":"points","name":"Multiple exposure types","legendgroup":"Multiple exposure types","showlegend":false,"xaxis":"x","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(183,159,0,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(183,159,0,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[0,0,0,0,0,11.109999999999999],"text":["decade: 1970s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1980s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 1990s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2000s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2010s<br />percentage:  0.00<br />exposure_type: Multiple exposure types","decade: 2020s<br />percentage: 11.11<br />exposure_type: Multiple exposure types"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(183,159,0,1)","dash":"solid"},"hoveron":"points","name":"Multiple exposure types","legendgroup":"Multiple exposure types","showlegend":false,"xaxis":"x2","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(183,159,0,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(183,159,0,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[6.3600000000000003,4.29,5.8799999999999999,8,6.29,2.4399999999999999],"text":["decade: 1970s<br />percentage:  6.36<br />exposure_type: Other/Environmental water","decade: 1980s<br />percentage:  4.29<br />exposure_type: Other/Environmental water","decade: 1990s<br />percentage:  5.88<br />exposure_type: Other/Environmental water","decade: 2000s<br />percentage:  8.00<br />exposure_type: Other/Environmental water","decade: 2010s<br />percentage:  6.29<br />exposure_type: Other/Environmental water","decade: 2020s<br />percentage:  2.44<br />exposure_type: Other/Environmental water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,186,56,1)","dash":"solid"},"hoveron":"points","name":"Other/Environmental water","legendgroup":"Other/Environmental water","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,186,56,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,186,56,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[13.109999999999999,2.7000000000000002,3.4500000000000002,4.3499999999999996,4.7999999999999998,4.1100000000000003],"text":["decade: 1970s<br />percentage: 13.11<br />exposure_type: Other/Environmental water","decade: 1980s<br />percentage:  2.70<br />exposure_type: Other/Environmental water","decade: 1990s<br />percentage:  3.45<br />exposure_type: Other/Environmental water","decade: 2000s<br />percentage:  4.35<br />exposure_type: Other/Environmental water","decade: 2010s<br />percentage:  4.80<br />exposure_type: Other/Environmental water","decade: 2020s<br />percentage:  4.11<br />exposure_type: Other/Environmental water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,186,56,1)","dash":"solid"},"hoveron":"points","name":"Other/Environmental water","legendgroup":"Other/Environmental water","showlegend":false,"xaxis":"x2","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,186,56,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,186,56,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[5.71,3.2999999999999998,0.88,2.5600000000000001,8.4399999999999995,5.5999999999999996],"text":["decade: 1970s<br />percentage:  5.71<br />exposure_type: Other/Environmental water","decade: 1980s<br />percentage:  3.30<br />exposure_type: Other/Environmental water","decade: 1990s<br />percentage:  0.88<br />exposure_type: Other/Environmental water","decade: 2000s<br />percentage:  2.56<br />exposure_type: Other/Environmental water","decade: 2010s<br />percentage:  8.44<br />exposure_type: Other/Environmental water","decade: 2020s<br />percentage:  5.60<br />exposure_type: Other/Environmental water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,186,56,1)","dash":"solid"},"hoveron":"points","name":"Other/Environmental water","legendgroup":"Other/Environmental water","showlegend":false,"xaxis":"x","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,186,56,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,186,56,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[11.359999999999999,4.2300000000000004,2.27,9.6500000000000004,11.109999999999999,5.5599999999999996],"text":["decade: 1970s<br />percentage: 11.36<br />exposure_type: Other/Environmental water","decade: 1980s<br />percentage:  4.23<br />exposure_type: Other/Environmental water","decade: 1990s<br />percentage:  2.27<br />exposure_type: Other/Environmental water","decade: 2000s<br />percentage:  9.65<br />exposure_type: Other/Environmental water","decade: 2010s<br />percentage: 11.11<br />exposure_type: Other/Environmental water","decade: 2020s<br />percentage:  5.56<br />exposure_type: Other/Environmental water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,186,56,1)","dash":"solid"},"hoveron":"points","name":"Other/Environmental water","legendgroup":"Other/Environmental water","showlegend":false,"xaxis":"x2","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,186,56,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,186,56,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[2.73,20.710000000000001,24.710000000000001,40,11.32,17.07],"text":["decade: 1970s<br />percentage:  2.73<br />exposure_type: Recreational water -- treated","decade: 1980s<br />percentage: 20.71<br />exposure_type: Recreational water -- treated","decade: 1990s<br />percentage: 24.71<br />exposure_type: Recreational water -- treated","decade: 2000s<br />percentage: 40.00<br />exposure_type: Recreational water -- treated","decade: 2010s<br />percentage: 11.32<br />exposure_type: Recreational water -- treated","decade: 2020s<br />percentage: 17.07<br />exposure_type: Recreational water -- treated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,191,196,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- treated","legendgroup":"Recreational water -- treated","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,191,196,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,191,196,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[4.9199999999999999,22.969999999999999,36.210000000000001,52.170000000000002,42.640000000000001,39.729999999999997],"text":["decade: 1970s<br />percentage:  4.92<br />exposure_type: Recreational water -- treated","decade: 1980s<br />percentage: 22.97<br />exposure_type: Recreational water -- treated","decade: 1990s<br />percentage: 36.21<br />exposure_type: Recreational water -- treated","decade: 2000s<br />percentage: 52.17<br />exposure_type: Recreational water -- treated","decade: 2010s<br />percentage: 42.64<br />exposure_type: Recreational water -- treated","decade: 2020s<br />percentage: 39.73<br />exposure_type: Recreational water -- treated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,191,196,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- treated","legendgroup":"Recreational water -- treated","showlegend":false,"xaxis":"x2","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,191,196,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,191,196,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[2.8599999999999999,41.759999999999998,42.479999999999997,66.150000000000006,48.810000000000002,37.600000000000001],"text":["decade: 1970s<br />percentage:  2.86<br />exposure_type: Recreational water -- treated","decade: 1980s<br />percentage: 41.76<br />exposure_type: Recreational water -- treated","decade: 1990s<br />percentage: 42.48<br />exposure_type: Recreational water -- treated","decade: 2000s<br />percentage: 66.15<br />exposure_type: Recreational water -- treated","decade: 2010s<br />percentage: 48.81<br />exposure_type: Recreational water -- treated","decade: 2020s<br />percentage: 37.60<br />exposure_type: Recreational water -- treated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,191,196,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- treated","legendgroup":"Recreational water -- treated","showlegend":false,"xaxis":"x","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,191,196,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,191,196,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[2.27,17.609999999999999,29.550000000000001,43.859999999999999,41.979999999999997,14.81],"text":["decade: 1970s<br />percentage:  2.27<br />exposure_type: Recreational water -- treated","decade: 1980s<br />percentage: 17.61<br />exposure_type: Recreational water -- treated","decade: 1990s<br />percentage: 29.55<br />exposure_type: Recreational water -- treated","decade: 2000s<br />percentage: 43.86<br />exposure_type: Recreational water -- treated","decade: 2010s<br />percentage: 41.98<br />exposure_type: Recreational water -- treated","decade: 2020s<br />percentage: 14.81<br />exposure_type: Recreational water -- treated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,191,196,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- treated","legendgroup":"Recreational water -- treated","showlegend":false,"xaxis":"x2","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,191,196,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,191,196,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[1.8200000000000001,6.4299999999999997,22.350000000000001,12.800000000000001,10.69,7.3200000000000003],"text":["decade: 1970s<br />percentage:  1.82<br />exposure_type: Recreational water -- untreated","decade: 1980s<br />percentage:  6.43<br />exposure_type: Recreational water -- untreated","decade: 1990s<br />percentage: 22.35<br />exposure_type: Recreational water -- untreated","decade: 2000s<br />percentage: 12.80<br />exposure_type: Recreational water -- untreated","decade: 2010s<br />percentage: 10.69<br />exposure_type: Recreational water -- untreated","decade: 2020s<br />percentage:  7.32<br />exposure_type: Recreational water -- untreated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(97,156,255,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- untreated","legendgroup":"Recreational water -- untreated","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(97,156,255,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(97,156,255,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[0,6.7599999999999998,15.52,13.66,5.4100000000000001,6.1600000000000001],"text":["decade: 1970s<br />percentage:  0.00<br />exposure_type: Recreational water -- untreated","decade: 1980s<br />percentage:  6.76<br />exposure_type: Recreational water -- untreated","decade: 1990s<br />percentage: 15.52<br />exposure_type: Recreational water -- untreated","decade: 2000s<br />percentage: 13.66<br />exposure_type: Recreational water -- untreated","decade: 2010s<br />percentage:  5.41<br />exposure_type: Recreational water -- untreated","decade: 2020s<br />percentage:  6.16<br />exposure_type: Recreational water -- untreated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(97,156,255,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- untreated","legendgroup":"Recreational water -- untreated","showlegend":false,"xaxis":"x2","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(97,156,255,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(97,156,255,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[2.8599999999999999,13.19,18.579999999999998,14.359999999999999,12.66,4],"text":["decade: 1970s<br />percentage:  2.86<br />exposure_type: Recreational water -- untreated","decade: 1980s<br />percentage: 13.19<br />exposure_type: Recreational water -- untreated","decade: 1990s<br />percentage: 18.58<br />exposure_type: Recreational water -- untreated","decade: 2000s<br />percentage: 14.36<br />exposure_type: Recreational water -- untreated","decade: 2010s<br />percentage: 12.66<br />exposure_type: Recreational water -- untreated","decade: 2020s<br />percentage:  4.00<br />exposure_type: Recreational water -- untreated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(97,156,255,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- untreated","legendgroup":"Recreational water -- untreated","showlegend":false,"xaxis":"x","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(97,156,255,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(97,156,255,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[0,4.9299999999999997,22.73,19.300000000000001,19.75,59.259999999999998],"text":["decade: 1970s<br />percentage:  0.00<br />exposure_type: Recreational water -- untreated","decade: 1980s<br />percentage:  4.93<br />exposure_type: Recreational water -- untreated","decade: 1990s<br />percentage: 22.73<br />exposure_type: Recreational water -- untreated","decade: 2000s<br />percentage: 19.30<br />exposure_type: Recreational water -- untreated","decade: 2010s<br />percentage: 19.75<br />exposure_type: Recreational water -- untreated","decade: 2020s<br />percentage: 59.26<br />exposure_type: Recreational water -- untreated"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(97,156,255,1)","dash":"solid"},"hoveron":"points","name":"Recreational water -- untreated","legendgroup":"Recreational water -- untreated","showlegend":false,"xaxis":"x2","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(97,156,255,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(97,156,255,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[3.6400000000000001,2.1400000000000001,1.1799999999999999,3.2000000000000002,27.670000000000002,21.949999999999999],"text":["decade: 1970s<br />percentage:  3.64<br />exposure_type: Undetermined water","decade: 1980s<br />percentage:  2.14<br />exposure_type: Undetermined water","decade: 1990s<br />percentage:  1.18<br />exposure_type: Undetermined water","decade: 2000s<br />percentage:  3.20<br />exposure_type: Undetermined water","decade: 2010s<br />percentage: 27.67<br />exposure_type: Undetermined water","decade: 2020s<br />percentage: 21.95<br />exposure_type: Undetermined water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(245,100,227,1)","dash":"solid"},"hoveron":"points","name":"Undetermined water","legendgroup":"Undetermined water","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(245,100,227,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(245,100,227,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[1.6399999999999999,1.3500000000000001,1.72,2.48,8.7100000000000009,11.640000000000001],"text":["decade: 1970s<br />percentage:  1.64<br />exposure_type: Undetermined water","decade: 1980s<br />percentage:  1.35<br />exposure_type: Undetermined water","decade: 1990s<br />percentage:  1.72<br />exposure_type: Undetermined water","decade: 2000s<br />percentage:  2.48<br />exposure_type: Undetermined water","decade: 2010s<br />percentage:  8.71<br />exposure_type: Undetermined water","decade: 2020s<br />percentage: 11.64<br />exposure_type: Undetermined water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(245,100,227,1)","dash":"solid"},"hoveron":"points","name":"Undetermined water","legendgroup":"Undetermined water","showlegend":false,"xaxis":"x2","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(245,100,227,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(245,100,227,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[8.5700000000000003,3.2999999999999998,1.77,2.0499999999999998,6.3300000000000001,12.800000000000001],"text":["decade: 1970s<br />percentage:  8.57<br />exposure_type: Undetermined water","decade: 1980s<br />percentage:  3.30<br />exposure_type: Undetermined water","decade: 1990s<br />percentage:  1.77<br />exposure_type: Undetermined water","decade: 2000s<br />percentage:  2.05<br />exposure_type: Undetermined water","decade: 2010s<br />percentage:  6.33<br />exposure_type: Undetermined water","decade: 2020s<br />percentage: 12.80<br />exposure_type: Undetermined water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(245,100,227,1)","dash":"solid"},"hoveron":"points","name":"Undetermined water","legendgroup":"Undetermined water","showlegend":false,"xaxis":"x","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(245,100,227,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(245,100,227,1)"}},"frame":null},{"x":[1,2,3,4,5,6],"y":[1.1399999999999999,2.1099999999999999,3.4100000000000001,0.88,6.1699999999999999,5.5599999999999996],"text":["decade: 1970s<br />percentage:  1.14<br />exposure_type: Undetermined water","decade: 1980s<br />percentage:  2.11<br />exposure_type: Undetermined water","decade: 1990s<br />percentage:  3.41<br />exposure_type: Undetermined water","decade: 2000s<br />percentage:  0.88<br />exposure_type: Undetermined water","decade: 2010s<br />percentage:  6.17<br />exposure_type: Undetermined water","decade: 2020s<br />percentage:  5.56<br />exposure_type: Undetermined water"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(245,100,227,1)","dash":"solid"},"hoveron":"points","name":"Undetermined water","legendgroup":"Undetermined water","showlegend":false,"xaxis":"x2","yaxis":"y2","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(245,100,227,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(245,100,227,1)"}},"frame":null}],"layout":{"margin":{"t":52.529680365296812,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Changes in Water Exposure Types by Region","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,0.48912807131985214],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["1970s","1980s","1990s","2000s","2010s","2020s"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["1970s","1980s","1990s","2000s","2010s","2020s"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y2","title":"","hoverformat":".2f"},"annotations":[{"text":"Decade","x":0.5,"y":0,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"top","annotationType":"axis","yshift":-21.917808219178081},{"text":"Percentage of Outbreaks (%)","x":0,"y":0.5,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xref":"paper","yref":"paper","textangle":-90,"xanchor":"right","yanchor":"center","annotationType":"axis","xshift":-21.917808219178088},{"text":"Northeast","x":0.24456403565992607,"y":1,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"},{"text":"South","x":0.75543596434007387,"y":1,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"},{"text":"North Central","x":0.24456403565992607,"y":0.4604261796042618,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"},{"text":"West","x":0.75543596434007387,"y":0.4604261796042618,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"}],"yaxis":{"domain":[0.5395738203957382,1],"automargin":true,"type":"linear","autorange":false,"range":[-4.2725,89.722499999999997],"tickmode":"array","ticktext":["0","25","50","75"],"tickvals":[0,24.999999999999996,50,75],"categoryorder":"array","categoryarray":["0","25","50","75"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":"","hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":0.48912807131985214,"y0":0,"y1":23.37899543378996,"yanchor":1,"ysizemode":"pixel"},{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0.51087192868014786,"x1":1,"y0":0,"y1":23.37899543378996,"yanchor":1,"ysizemode":"pixel"},{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":0.48912807131985214,"y0":0,"y1":23.37899543378996,"yanchor":0.4604261796042618,"ysizemode":"pixel"},{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0.51087192868014786,"x1":1,"y0":0,"y1":23.37899543378996,"yanchor":0.4604261796042618,"ysizemode":"pixel"}],"xaxis2":{"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["1970s","1980s","1990s","2000s","2010s","2020s"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["1970s","1980s","1990s","2000s","2010s","2020s"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"domain":[0.51087192868014786,1],"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y2","title":"","hoverformat":".2f"},"yaxis2":{"type":"linear","autorange":false,"range":[-4.2725,89.722499999999997],"tickmode":"array","ticktext":["0","25","50","75"],"tickvals":[0,24.999999999999996,50,75],"categoryorder":"array","categoryarray":["0","25","50","75"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"domain":[0,0.4604261796042618],"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":"","hoverformat":".2f"},"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"Water Exposure Type","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"d45c69ad4ed0":{"x":{},"y":{},"colour":{},"type":"scatter"},"d45c71116fe3":{"x":{},"y":{},"colour":{}}},"cur_data":"d45c69ad4ed0","visdat":{"d45c69ad4ed0":["function (y) ","x"],"d45c71116fe3":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>The percentage of drinking water outbreaks decreased in all four regions over time. Treated recreational water became the most common exposure type in the South and North Central regions in recent decades. However, drinking water was still the most common type in the Northeast in the 2020s. One interesting finding is that untreated recreational water increased sharply in the West in the 2020s, reaching about 59%.</p>
+</section>
+</section>
+<section id="discussion-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-and-limitations">Discussion and Limitations</h2>
+<section id="discussion" class="level3">
+<h3 class="anchored" data-anchor-id="discussion">Discussion</h3>
+<p>Based on my results, the distribution of reported waterborne outbreaks has changed over time. Drinking water became less common as a reported exposure type, while recreational water became more common. This may be related to improvements in drinking water treatment or changes in recreational water use. The regional analysis also shows that these changes are not exactly the same across the four regions. Differences in climate, water use, and recreational activities may help explain these regional patterns. However, more data would be needed to understand the reasons behind these differences.</p>
+</section>
+<section id="limitations" class="level3">
+<h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
+<p>One thing to keep in mind is that the data cover more than 50 years. The way outbreaks were reported may have changed during this period. Also, I do not know how many people were exposed to each water type, so a higher percentage of outbreaks does not necessarily mean a higher risk of illness.</p>
+<p>Another limitation is that the 1970s and 2020s are not complete decades. This makes it harder to compare them with other decades. For the regional analysis, I also had to exclude 27 outbreaks because they could not be assigned to one of the 50 U.S. states.</p>
+<p>Since my analysis is mainly descriptive, I can see how the patterns changed over time, but I cannot explain why these changes happened. It would be interesting to include other information, such as climate, population size, and water use, in a future analysis.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>This analysis shows that the distribution of reported waterborne outbreaks changed substantially from 1971 to 2023. The percentage of drinking water outbreaks decreased from about 84% in the 1970s to 29% in the 2020s, while treated recreational water became the most common exposure type in the last three decades. The regional analysis showed a similar decline in the percentage of drinking water outbreaks across all four regions, but the patterns of recreational water outbreaks varied by region. In particular, the percentage of untreated recreational water outbreaks increased sharply in the West in the 2020s. These findings suggest that looking at the overall trend alone may not fully capture the differences between geographic regions.</p>
+</section>
+<section id="ai-use-disclosure" class="level2">
+<h2 class="anchored" data-anchor-id="ai-use-disclosure">AI Use Disclosure</h2>
+<p>I used ChatGPT (GPT-6.2) to help with this analysis, including refining my research question, understanding R functions, improving data visualizations, and revising my writing.</p>
+<p><strong>Prompts used:</strong></p>
+<ol type="1">
+<li>“How to add website source in markdown file?”</li>
+<li>“What is data provenance?”</li>
+<li>“How can I include missing values when using the table() function in R?”</li>
+<li>“How can I combine water exposure types that contain a semicolon into one category in R?”</li>
+<li>“How can I use state.name and state.region in R to group the 50 U.S. states into four geographic regions?”</li>
+<li>“How does the match() function work?”</li>
+<li>“How to flip the barplot in R?”</li>
+<li>“When I hover over a point in my interactive plot, the exposure_type appears twice. How can I remove one of them?”</li>
+<li>“Can you help me make my writing more concise while keeping an academic writing style?”</li>
+</ol>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Craun2010" class="csl-entry" role="listitem">
+Craun, Gunther F., Joan M. Brunkard, Jonathan S. Yoder, et al. 2010. <span>“Causes of Outbreaks Associated with Drinking Water in the United States from 1971 to 2006.”</span> <em>Clinical Microbiology Reviews</em> 23 (3): 507–28. <a href="https://doi.org/10.1128/CMR.00077-09">https://doi.org/10.1128/CMR.00077-09</a>.
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
