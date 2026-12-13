@@ -96,6 +96,8 @@ Thank you for visiting my project!
 
 ## All functions
 
+- [`annual_variation()`](https://github.com/vjcitn/bst260project-template/reference/annual_variation.md)
+  : Calculate annual variation in homicide mortality rates
 - [`cdcfiremort`](https://github.com/vjcitn/bst260project-template/reference/cdcfiremort.md)
   : data from CDC on rates of mortality by firearm by state by year
 - [`cdcmurd`](https://github.com/vjcitn/bst260project-template/reference/cdcmurd.md)
@@ -110,6 +112,9 @@ Thank you for visiting my project!
 
 ### All vignettes
 
+- [Changes in Geographic Variation in Homicide Mortality Rates from 2014
+  to
+  2024](https://github.com/vjcitn/bst260project-template/articles/homicide-analysis.md):
 - [BST 260 Final Project
   Proposal](https://github.com/vjcitn/bst260project-template/articles/proposal.md):
 - [Changes in Water Exposure Types from 1971 to

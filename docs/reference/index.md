@@ -2,6 +2,8 @@
 
 ## All functions
 
+- [`annual_variation()`](https://github.com/vjcitn/bst260project-template/reference/annual_variation.md)
+  : Calculate annual variation in homicide mortality rates
 - [`cdcfiremort`](https://github.com/vjcitn/bst260project-template/reference/cdcfiremort.md)
   : data from CDC on rates of mortality by firearm by state by year
 - [`cdcmurd`](https://github.com/vjcitn/bst260project-template/reference/cdcmurd.md)
