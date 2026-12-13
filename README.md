@@ -31,7 +31,14 @@ analysis plans can be found in my
 
 ### CDC Waterborne Illness Outbreaks
 
-*Results will be added after the analysis is completed.*
+Based on 3,106 reported waterborne outbreaks, I found that:
+
+- The percentage of drinking water outbreaks decreased from about 84% in the 1970s to 29% in the 2020s.
+- Treated recreational water became the most common exposure type in the last three decades.
+- The patterns of recreational water outbreaks varied across geographic regions.
+- The percentage of untreated recreational water outbreaks increased sharply in the West in the 2020s.
+
+For more details, please read my [Waterborne Illness Outbreaks Analysis](https://yizhizhang01011018.github.io/finalproject/articles/waterborne-analysis.html).
 
 ### CDC Homicide Mortality
 
