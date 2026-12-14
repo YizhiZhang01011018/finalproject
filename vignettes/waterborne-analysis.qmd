@@ -242,15 +242,27 @@ decade_exposure_sum <- waterborne_only %>%
 d <- ggplot(decade_exposure_sum,
             aes(x = decade, y = percentage,
                 color = exposure_type,
+                linetype = exposure_type,
                 group = exposure_type)) +
   geom_line(linewidth = 1) +
   geom_point(size = 2.5) +
+  scale_color_manual(values = c(
+    "#222222", "#B8860B", "#008450",
+    "#0057B8", "#D55E00", "#8E44AD"
+  )) +
+  scale_linetype_manual(values = c(
+    "solid", "dashed", "solid",
+    "solid", "dashed", "dashed"
+  )) +
   labs(
     title = "Changes in Water Exposure Types Across Decades",
     x = "Decade",
     y = "Percentage of Outbreaks (%)",
-    color = "Water Exposure Type"
-  ) +theme_minimal()
+    color = "Water Exposure Type",
+    linetype = "Water Exposure Type"
+  ) +
+  theme_minimal() +
+  theme(legend.key.width = grid::unit(1.5, "cm"))
 ggplotly(d, tooltip = c("x", "y", "colour"))
 ```
 
