@@ -8,9 +8,10 @@ data from 2014 to 2024 to examine changes in these differences. I
 calculate the standard deviation (SD) and interquartile range (IQR) of
 state mortality rates for each year. The SD increased from 2.29 in 2014
 to 4.75 in 2021, and then decreased to 3.65 in 2024. The IQR showed a
-similar overall trend. A sensitivity analysis using 44 states with
-complete data shows similar results. Overall, differences in homicide
-mortality rates between states were larger in 2024 than in 2014.
+similar overall trend. Two sensitivity analyses were conducted using the
+44 states with complete mortality data and crude homicide mortality
+rates for all 50 states. Both analyses showed similar overall trends to
+the main analysis.
 
 ## Background and Motivation
 
@@ -46,6 +47,23 @@ The original data source is [CDC Homicide Mortality by
 State](https://www.cdc.gov/nchs/state-stats/deaths/homicide.html). For
 this analysis, I use the version of the dataset provided in the course
 package.
+
+For the additional sensitivity analysis, I use annual population
+estimates from the U.S. Census Bureau. I combine population estimates
+from 2014 to 2019 and from 2020 to 2024. These estimates represent the
+resident population as of July 1 of each year. The combined dataset
+contains 550 observations and 3 variables, covering the 50 U.S. states
+from 2014 to 2024. It is stored as `population_data` in the
+`data/population_data.rda` file.
+
+The original population data sources are: - [2010–2020 Intercensal
+Population
+Estimates](https://www.census.gov/data/tables/time-series/demo/popest/intercensal-2010-2020-state.html) -
+[2020–2024 Population
+Estimates](https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv)
+
+The data preparation code is available in `data-raw/population.R` in my
+GitHub repository.
 
 ## Data Description and Preparation
 
@@ -168,9 +186,20 @@ observations, with 50 states in each year from 2014 to 2024.
 - `Death.Rate`: Homicide mortality rate per 100,000 population, treated
   as a continuous variable.
 
+- `Deaths`: Reported number of homicide deaths in each state and year.
+
+- `Population`: Estimated resident population of each state as of July 1
+  of each year.
+
+- `Crude.Rate`: Crude homicide mortality rate per 100,000 population,
+  calculated using the reported number of deaths and population
+  estimates for the additional sensitivity analysis.
+
 The main outcome of interest is the standard deviation (SD) of state
 homicide mortality rates for each year. I also use the interquartile
-range (IQR) as an additional measure of variation across states.
+range (IQR) as an additional measure of variation across states. For the
+additional sensitivity analysis, I use crude homicide mortality rates to
+examine geographic variation across all 50 states.
 
 ### Data Quality Check
 
@@ -622,6 +651,183 @@ IQR reach their highest values in 2021 and then decrease through 2024.
 This suggests that using the same 44 states for each year does not
 change the main findings of my analysis.
 
+### Sensitivity Analysis 2: Using Crude Homicide Mortality Rates
+
+Although the first sensitivity analysis uses the same 44 states for each
+year, it still excludes six states with missing mortality rates. For
+this additional sensitivity analysis, I assume that the reported numbers
+of homicide deaths are correct, even when the corresponding mortality
+rates are missing or considered unreliable.
+
+I use annual population estimates from the U.S. Census Bureau to
+calculate crude homicide mortality rates for all 50 states.
+
+The crude homicide mortality rate is calculated as:
+``` math
+\text{Crude Mortality Rate} =
+\frac{\text{Number of Deaths}}{\text{Population}}
+\times 100,000
+```
+
+First, I load the population dataset and check whether any reported
+death counts are missing.
+
+Code
+
+``` r
+
+data("population_data", package = "finalproject")
+sum(is.na(homicide_data$Deaths))
+```
+
+    [1] 0
+
+Next, I combine the homicide and population datasets by state and year.
+
+Code
+
+``` r
+
+homicide_pop <- homicide_data %>%
+  left_join(population_data,
+            by = c("Location", "YEAR"))
+dim(homicide_pop)
+```
+
+    [1] 550   6
+
+Code
+
+``` r
+
+sum(is.na(homicide_pop$Population))
+```
+
+    [1] 0
+
+I then calculate the crude homicide mortality rate per 100,000
+population for each state and year.
+
+Code
+
+``` r
+
+homicide_pop <- homicide_pop %>%
+  mutate(Crude.Rate = Deaths / Population * 100000)
+summary(homicide_pop$Crude.Rate)
+```
+
+       Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
+      1.015   3.152   5.548   6.006   7.800  22.258 
+
+Code
+
+``` r
+
+sum(is.na(homicide_pop$Crude.Rate))
+```
+
+    [1] 0
+
+I use the same
+[`annual_variation()`](https://github.com/vjcitn/bst260project-template/reference/annual_variation.md)
+function to calculate the SD and IQR of crude homicide mortality rates
+for each year.
+
+Code
+
+``` r
+
+crude_sum <- homicide_pop %>%
+  mutate(Death.Rate = Crude.Rate) %>%
+  finalproject::annual_variation()
+crude_sum
+```
+
+    # A tibble: 11 × 4
+        YEAR available_states    SD   IQR
+       <int>            <int> <dbl> <dbl>
+     1  2014               50  2.27  3.31
+     2  2015               50  2.60  3.50
+     3  2016               50  2.94  4.36
+     4  2017               50  3.11  4.66
+     5  2018               50  3.04  4.73
+     6  2019               50  3.28  4.47
+     7  2020               50  4.01  5.01
+     8  2021               50  4.55  5.24
+     9  2022               50  4.08  5.17
+    10  2023               50  3.81  4.69
+    11  2024               50  3.44  4.14
+
+I compare the results from the main analysis and the additional
+sensitivity analysis to examine whether including all 50 states changes
+the overall trends in SD and IQR.
+
+Code
+
+``` r
+
+f <- ggplot(annual_summary, aes(x = YEAR)) +
+  geom_line(aes(y = SD, color = "Main Analysis"),
+            linewidth = 1) +
+  geom_point(aes(y = SD, color = "Main Analysis")) +
+  geom_line(data = crude_sum,
+            aes(y = SD, color = "Crude Rates"),
+            linewidth = 1, linetype = "dashed") +
+  geom_point(data = crude_sum,
+             aes(y = SD, color = "Crude Rates")) +
+  scale_color_manual(values = c(
+    "Main Analysis" = "#0057B8",
+    "Crude Rates" = "#D55E00"
+  )) +
+  scale_x_continuous(breaks = 2014:2024) +
+  labs(title = "Comparison of SD Using Reported and Crude Rates",
+       x = "Year",
+       y = "Standard Deviation",
+       color = "Analysis") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+ggplotly(f)
+```
+
+Code
+
+``` r
+
+g <- ggplot(annual_summary, aes(x = YEAR)) +
+  geom_line(aes(y = IQR, color = "Main Analysis"),
+            linewidth = 1) +
+  geom_point(aes(y = IQR, color = "Main Analysis")) +
+  geom_line(data = crude_sum,
+            aes(y = IQR, color = "Crude Rates"),
+            linewidth = 1, linetype = "dashed") +
+  geom_point(data = crude_sum,
+             aes(y = IQR, color = "Crude Rates")) +
+  scale_color_manual(values = c(
+    "Main Analysis" = "#0057B8",
+    "Crude Rates" = "#D55E00"
+  )) +
+  scale_x_continuous(breaks = 2014:2024) +
+  labs(title = "Comparison of IQR Using Reported and Crude Rates",
+       x = "Year",
+       y = "Interquartile Range",
+       color = "Analysis") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+ggplotly(g)
+```
+
+Both SD and IQR calculated using crude homicide mortality rates show
+similar overall trends to those in the main analysis. The SD increased
+from 2.27 in 2014 to 4.55 in 2021 and then decreased through 2024. The
+IQR also increased overall from 3.31 in 2014 to 5.24 in 2021 before
+decreasing.
+
+Although there are some differences in the annual values, both measures
+remain higher in 2024 than in 2014. This sensitivity analysis suggests
+that the main findings remain consistent when all 50 states are included
+using crude homicide mortality rates.
+
 ## Discussion and Limitations
 
 ### Discussion
@@ -635,6 +841,15 @@ This suggests that the increase in variation may not be driven only by
 states with extremely high mortality rates. The sensitivity analysis
 also shows a similar pattern when I use the same 44 states for each
 year.
+
+The additional sensitivity analysis using crude homicide mortality rates
+for all 50 states shows a similar overall trend to the main analysis.
+Both SD and IQR increased overall from 2014 to 2021 and then decreased
+through 2024.
+
+This provides further support for my main finding that geographic
+variation in homicide mortality rates was greater in 2024 than in 2014,
+even when all 50 states were included in the analysis.
 
 ### Limitations
 
@@ -654,6 +869,18 @@ Third, other factors such as age, sex, socioeconomic conditions, and
 firearm ownership may help explain differences in homicide mortality
 rates. However, these variables are not available in this dataset.
 
+Another limitation is that the additional sensitivity analysis assumes
+that the reported numbers of homicide deaths are correct.
+
+The crude mortality rates calculated using population estimates do not
+account for differences in age distribution across states. Therefore,
+they are not directly equivalent to the age-adjusted mortality rates
+used in the main analysis.
+
+Differences between the two analyses may be related to both the
+inclusion of additional states and the different methods used to
+calculate mortality rates.
+
 ## Conclusion
 
 This analysis shows that differences in homicide mortality rates between
@@ -662,10 +889,11 @@ their highest values in 2021 and decreased in the following years.
 However, the differences between states were still larger in 2024 than
 in 2014.
 
-The sensitivity analysis using the 44 states with complete data shows a
-similar overall trend. These findings suggest that although geographic
-differences have become smaller in recent years, they have not returned
-to the 2014 level.
+Both sensitivity analyses support the main findings. Using the same 44
+states with complete mortality data and using crude homicide mortality
+rates for all 50 states showed similar overall trends. Although
+geographic variation decreased after 2021, differences in homicide
+mortality rates across states remained greater in 2024 than in 2014.
 
 ## AI Use Disclosure
 
@@ -681,6 +909,15 @@ visualizations, and revising my writing.
 3.  “How can I create a reusable r function?”
 4.  “What kind of plot may I use to show the change of statistics?”
 5.  “How to create dashed lines in the line plot?”
+6.  “How can I clean and combine the two population datasets in R?”
+7.  “How can I save the population dataset in my R package?”
+8.  “How can I add documentation for the new population dataset in
+    `R/data.R`?”
+9.  “How can I check whether the population estimates correspond to the
+    correct years?”
+10. “Can I reuse my
+    [`annual_variation()`](https://github.com/vjcitn/bst260project-template/reference/annual_variation.md)
+    function for the additional sensitivity analysis?”
 
 ## References
 

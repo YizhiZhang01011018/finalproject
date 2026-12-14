@@ -78,8 +78,10 @@ Both SD and IQR increased from 2014 to 2021 and then decreased through
 decreasing to 3.65 in 2024.
 
 Although geographic differences became smaller after 2021, they were
-still larger in 2024 than in 2014. A sensitivity analysis using the 44
-states with complete mortality data showed a similar overall trend.
+still larger in 2024 than in 2014. Two sensitivity analyses using the 44
+states with complete mortality data and crude homicide mortality rates
+for all 50 states showed similar overall trends. These results provide
+further support for the main findings.
 
 ![Changes in geographic variation in homicide mortality
 rates](reference/figures/homicide-trends.png)
@@ -101,6 +103,10 @@ Analysis](https://yizhizhang01011018.github.io/finalproject/articles/homicide-an
 - [Homicide Rates Across County, Race, Ethnicity, Age, and Sex in the
   US: A Global Burden of Disease Study
   (2025)](https://doi.org/10.1001/jamanetworkopen.2024.62069)
+- [U.S. Census Bureau: 2010–2020 Intercensal Population
+  Estimates](https://www.census.gov/data/tables/time-series/demo/popest/intercensal-2010-2020-state.html)
+- [U.S. Census Bureau: 2020–2024 Population
+  Estimates](https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv)
 
 ------------------------------------------------------------------------
 

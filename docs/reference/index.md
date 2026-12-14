@@ -11,5 +11,7 @@
 - [`gunleg`](https://github.com/vjcitn/bst260project-template/reference/gunleg.md)
   : data from RAND corporation on historical record of state
   legislatures actions on firearms control
+- [`population_data`](https://github.com/vjcitn/bst260project-template/reference/population_data.md)
+  : Annual population estimates for U.S. states
 - [`waterborne`](https://github.com/vjcitn/bst260project-template/reference/waterborne.md)
   : data from CDC on waterborne and foodborne illness events

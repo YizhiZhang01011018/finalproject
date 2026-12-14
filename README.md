@@ -70,9 +70,9 @@ through 2024. The SD increased from 2.29 in 2014 to 4.75 in 2021,
 before decreasing to 3.65 in 2024.
 
 Although geographic differences became smaller after 2021, they
-were still larger in 2024 than in 2014. A sensitivity analysis
-using the 44 states with complete mortality data showed a similar
-overall trend.
+were still larger in 2024 than in 2014. Two sensitivity analyses using the 44 states with
+complete mortality data and crude homicide mortality rates for all 50 states showed similar overall trends.
+These results provide further support for the main findings.
 
 ![Changes in geographic variation in homicide mortality rates](man/figures/homicide-trends.png)
 
@@ -88,6 +88,8 @@ analytical methods, interactive visualizations, and study limitations.
 - [CDC Homicide Mortality Data](https://www.cdc.gov/nchs/state-stats/deaths/homicide.html)
 - [Homicide Rates Across County, Race, Ethnicity, Age, and Sex
   in the US: A Global Burden of Disease Study (2025)](https://doi.org/10.1001/jamanetworkopen.2024.62069)
+- [U.S. Census Bureau: 2010–2020 Intercensal Population Estimates](https://www.census.gov/data/tables/time-series/demo/popest/intercensal-2010-2020-state.html)
+- [U.S. Census Bureau: 2020–2024 Population Estimates](https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv)
 
 ---
 

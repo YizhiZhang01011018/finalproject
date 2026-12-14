@@ -27,3 +27,23 @@
 #' unique(unlist(lapply(waterborne, names)))
 #' waterborne[[1]]
 "waterborne"
+
+#' Annual population estimates for U.S. states
+#'
+#' Population estimates for the 50 U.S. states
+#' from 2014 to 2024.
+#'
+#' @format A data frame with 550 rows and 3 variables:
+#' \describe{
+#'   \item{Location}{Two-letter state abbreviation.}
+#'   \item{YEAR}{Calendar year.}
+#'   \item{Population}{Estimated population on July 1.}
+#' }
+#' @source
+#' \url{https://www.census.gov/data/tables/time-series/demo/popest/intercensal-2010-2020-state.html}
+#'
+#' \url{https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv}
+#' @note The data preparation code is available in
+#' data-raw/population.R. Washington, D.C. is excluded.
+#' @docType data
+"population_data"
