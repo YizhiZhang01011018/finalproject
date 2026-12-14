@@ -10,7 +10,7 @@ bibliography: refs.bib
 
 ## Abstract
 
-This analysis examines how water exposure patterns among 3,106 reported waterborne outbreaks changed from 1971 to 2023 using CDC data. I compare the percentages of different water exposure types across decades and geographic regions. The percentage of drinking water outbreaks decreased from about 84% in the 1970s to 29% in the 2020s, while treated recreational water became the most common exposure type in the last three decades. The results also show differences in recreational water outbreak patterns across the four regions.
+This analysis examines how water exposure patterns among 3,106 reported waterborne outbreaks changed from 1971 to 2023 using CDC data. I compare the percentages of different water exposure types across decades and geographic regions. The percentage of drinking water outbreaks decreased from about 84% in the 1970s to 29% in the 2020s, while treated recreational water became the most common exposure type in the last three decades. The results also show differences in recreational water outbreak patterns across the four regions. Further analysis shows statistically significant regional differences in water exposure types, with stronger observed associations in recent decades. A sensitivity analysis excluding Utah shows that Utah contributes substantially to the high percentage of untreated recreational water outbreaks in the West, but does not fully explain this pattern.
 
 ## Background and Motivation
 
@@ -314,11 +314,291 @@ ggplotly(e, tooltip = c("x", "y", "colour"))
 
 The percentage of drinking water outbreaks decreased in all four regions over time. Treated recreational water became the most common exposure type in the South and North Central regions in recent decades. However, drinking water was still the most common type in the Northeast in the 2020s. One interesting finding is that untreated recreational water increased sharply in the West in the 2020s, reaching about 59%.
 
+### Statistical Assessment of Regional Differences
+
+To assess whether the regional differences observed in the previous plots are statistically meaningful,
+I use Pearson's chi-square test of independence. The null hypothesis is that water exposure type is independent of geographic region. The alternative hypothesis is that water exposure type is associated with geographic region. I first examine the overall association using all 3,079 reported outbreaks from the 50 U.S. states between 1971 and 2023.
+
+```{r}
+region_table <- table(
+  waterborne_region$region,
+  waterborne_region$exposure_type)
+region_table
+region_test <- chisq.test(region_table)
+region_test
+```
+```{r}
+min(region_test$expected)
+sum(region_test$expected < 5)
+```
+
+```{r}
+cramer_v <- sqrt(
+  as.numeric(region_test$statistic) /
+    (sum(region_table) *
+       min(nrow(region_table) - 1,
+           ncol(region_table) - 1))
+)
+
+cramer_v
+```
+
+All expected counts are greater than 5, satisfying the expected count requirement for Pearson's
+chi-square test. The test shows a statistically significant association
+between geographic region and water exposure type (chi-square = 235.29, df = 15, p < 0.001).
+
+However, Cramer's V is approximately 0.160, suggesting that the overall association is relatively
+weak despite its statistical significance. Since this analysis combines all decades, I further
+examine regional differences within each decade.
+
+#### Regional Differences Within Each Decade
+
+Since the distribution of water exposure types changes over time, combining all decades may
+hide some regional differences. Therefore, I examine the association between geographic region and water exposure type separately within each decade.
+
+```{r}
+decade_tables <- with(
+  waterborne_region,
+  table(region, exposure_type, decade))
+```
+
+```{r}
+for (d in dimnames(decade_tables)[[3]]) {
+  tab <- decade_tables[, , d]
+  tab <- tab[, colSums(tab) > 0, drop = FALSE]
+  test <- suppressWarnings(chisq.test(tab))
+  cat("\nDecade:", d, "\n")
+  cat("Minimum expected count:",
+      min(test$expected), "\n")
+  cat("Percentage below 5:",
+      mean(test$expected < 5) * 100, "%\n")}
+```
+
+Several decades do not satisfy the expected count requirements for the standard chi-square test. Therefore, I use chi-square tests with Monte Carlo simulated p-values based on 100,000 replicates
+for all six decades. Exposure categories with zero observations across all regions within a decade are removed from the corresponding contingency table. No outbreak observations are excluded.
+
+```{r}
+set.seed(260)
+decade_results <- data.frame()
+for (d in dimnames(decade_tables)[[3]]) {
+
+  tab <- decade_tables[, , d]
+
+  tab <- tab[, colSums(tab) > 0, drop = FALSE]
+
+  test <- chisq.test(
+    tab,
+    simulate.p.value = TRUE,
+    B = 100000
+  )
+
+  v <- sqrt(
+    as.numeric(test$statistic) /
+      (sum(tab) *
+         min(nrow(tab) - 1, ncol(tab) - 1))
+  )
+
+  decade_results <- rbind(
+    decade_results,
+    data.frame(
+      Decade = d,
+      N = sum(tab),
+      Chi_square = as.numeric(test$statistic),
+      P_value = test$p.value,
+      Cramer_V = v
+    )
+  )
+}
+```
+
+Since six hypothesis tests are conducted, I use the Holm method to adjust the p-values for multiple testing.
+
+```{r}
+decade_results$Adjusted_P_value <- p.adjust(
+  decade_results$P_value,
+  method = "holm")
+knitr::kable(
+  decade_results,
+  digits = 5,
+  col.names = c(
+    "Decade", "N", "Chi-square",
+    "p-value", "Cramer's V", "Adjusted p-value"
+  ),
+  caption = "Statistical assessment of regional differences by decade"
+)
+```
+
+After Holm adjustment, statistically significant regional differences are found in the 1980s,
+2000s, 2010s, and 2020s. There is insufficient evidence of regional differences in the 1970s and 1990s.
+
+Cramer's V ranges from approximately 0.113 to 0.155 between the 1970s and 2000s, increases
+to 0.228 in the 2010s, and reaches 0.351 in the 2020s. These results suggest that the association
+between geographic region and water exposure type is stronger in recent decades. However, the 2020s only include data from 2020 to 2023.
+
+### Comparison of Regional and Overall Distributions
+
+To examine whether combining all regions hides important geographic differences, I compare the
+distribution of water exposure types within each region with the overall distribution across all four regions.
+
+```{r}
+region_pct <- prop.table(region_table, margin = 1) * 100
+overall_pct <- prop.table(colSums(region_table)) * 100
+comparison_pct <- rbind(
+  region_pct,
+  Overall = overall_pct
+)
+knitr::kable(
+  t(comparison_pct),
+  digits = 1,
+  caption = "Distribution of water exposure types by region (%)"
+)
+```
+
+Drinking water accounts for 54.1% of reported outbreaks in the Northeast, compared with 40.3%
+across all regions. Treated recreational water accounts for 47.8% of outbreaks in the North Central region,
+compared with 35.1% overall. The West has the highest percentage of untreated recreational water outbreaks (17.4%), compared with 11.6% overall. These differences suggest that combining all regions into a single summary may hide important regional patterns.
+
+```{r}
+recent_region_table <- decade_tables[, , "2020s"]
+recent_region_pct <- prop.table(
+  recent_region_table, margin = 1) * 100
+
+recent_overall_pct <- prop.table(
+  colSums(recent_region_table)) * 100
+
+recent_comparison <- rbind(
+  recent_region_pct,
+  Overall = recent_overall_pct)
+knitr::kable(
+  t(recent_comparison),
+  digits = 1,
+  caption = "Distribution of water exposure types by region, 2020-2023 (%)"
+)
+```
+
+The regional differences are particularly noticeable in the 2020s. Untreated recreational water accounts for 59.3% of reported outbreaks in the West, compared with only 13.4% across all four regions. Therefore, an overall summary alone would not fully capture this regional pattern. This finding also motivates further investigation of untreated recreational water outbreaks in the West.
+
+### Sensitivity Analysis: Excluding Utah
+
+The previous analysis shows that untreated recreational water accounts for a particularly high percentage of reported outbreaks in the West during the 2020s. To investigate whether this finding is driven by a particular state or year, I examine the distribution of untreated recreational water outbreaks by state and year.
+
+```{r}
+west_recent <- waterborne_region %>%
+  filter(
+    region == "West",
+    decade == "2020s")
+west_untreated <- west_recent %>%
+  filter(exposure_type == "Recreational water -- untreated")
+nrow(west_recent)
+nrow(west_untreated)
+```
+
+```{r}
+west_state_year <- table(
+  west_untreated$state,
+  west_untreated$year)
+knitr::kable(
+  addmargins(west_state_year),
+  caption = "Untreated recreational water outbreaks in the West by state and year")
+```
+
+Among the 32 untreated recreational water outbreaks reported in the West, 24 were reported in Utah. These outbreaks were reported in all four years from 2020 to 2023, suggesting that the high percentage in the West is not driven by a single unusual year. Since Utah contributes a large proportion of these outbreaks, I conduct a sensitivity analysis excluding Utah to assess its influence on the regional findings.
+
+```{r}
+west_no_utah <- west_recent %>%
+  filter(state != "Utah")
+west_pct <- prop.table(
+  table(west_recent$exposure_type)
+) * 100
+west_no_utah_pct <- prop.table(
+  table(west_no_utah$exposure_type)
+) * 100
+utah_comparison <- cbind(
+  "Including Utah" = west_pct,
+  "Excluding Utah" = west_no_utah_pct
+)
+knitr::kable(
+  utah_comparison,
+  digits = 1,
+  caption = "Water exposure distribution in the West with and without Utah (%)"
+)
+```
+
+After excluding Utah, the percentage of untreated recreational water outbreaks in
+the West decreases from 59.3% to 30.8%. However, this percentage remains higher
+than those observed in the other three regions during the same period. This suggests that Utah has a considerable influence on the observed pattern, but the high percentage in the West is not entirely explained by Utah.
+
+To further assess the influence of Utah, I repeat the chi-square test with Monte Carlo simulated p-values for the 2020s after excluding Utah. I also recalculate Cramer's V to compare the strength of the regional association.
+
+```{r}
+recent_no_utah <- waterborne_region %>%
+  filter(
+    decade == "2020s",
+    state != "Utah")
+recent_table <- table(
+  recent_no_utah$region,
+  recent_no_utah$exposure_type
+)
+set.seed(260)
+recent_test <- chisq.test(
+  recent_table,
+  simulate.p.value = TRUE,
+  B = 100000
+)
+recent_test
+```
+
+```{r}
+recent_v <- sqrt(
+  as.numeric(recent_test$statistic) /
+    (sum(recent_table) *
+       min(nrow(recent_table) - 1,
+           ncol(recent_table) - 1)))
+recent_v
+```
+
+```{r}
+recent_result <- decade_results %>%
+  filter(Decade == "2020s")
+sensitivity_results <- data.frame(
+  Analysis = c("Including Utah", "Excluding Utah"),
+  N = c(recent_result$N, sum(recent_table)),
+  Chi_square = c(
+    recent_result$Chi_square,
+    as.numeric(recent_test$statistic)
+  ),
+  P_value = c(
+    recent_result$P_value,
+    recent_test$p.value
+  ),
+  Cramer_V = c(
+    recent_result$Cramer_V,
+    recent_v
+  )
+)
+knitr::kable(
+  sensitivity_results,
+  digits = 5,
+  col.names = c(
+    "Analysis", "N", "Chi-square",
+    "p-value", "Cramer's V"
+  ),
+  caption = "Regional association with and without Utah, 2020-2023"
+)
+```
+
+After excluding Utah, Cramer's V decreases from 0.351 to 0.216, showing a weaker association between geographic region and water exposure type. However, the overall regional association remains statistically significant (p < 0.001). These findings suggest that Utah contributes substantially to the regional differences observed in the 2020s, but the overall regional association is not entirely driven by Utah. Since there is no evidence that the observations from Utah are incorrect, I retain Utah in the main analysis.
+
 ## Discussion and Limitations
 
 ### Discussion
 
 Based on my results, the distribution of reported waterborne outbreaks has changed over time. Drinking water became less common as a reported exposure type, while recreational water became more common. This may be related to improvements in drinking water treatment or changes in recreational water use. The regional analysis also shows that these changes are not exactly the same across the four regions. Differences in climate, water use, and recreational activities may help explain these regional patterns. However, more data would be needed to understand the reasons behind these differences.
+
+The statistical analysis provides further evidence of regional differences in water exposure types.
+After Holm adjustment, significant regional associations are found in the 1980s, 2000s, 2010s, and 2020s. The comparison between regional and overall distributions suggests that combining all regions may hide important geographic patterns. These differences are particularly noticeable in recent decades.
+
+The sensitivity analysis shows that Utah has a substantial influence on the high percentage of untreated recreational water outbreaks in the West. However, even after excluding Utah, this percentage remains higher than those in the other three regions, and the overall regional association remains statistically significant.
 
 ### Limitations
 
@@ -326,11 +606,15 @@ One thing to keep in mind is that the data cover more than 50 years. The way out
 
 Another limitation is that the 1970s and 2020s are not complete decades. This makes it harder to compare them with other decades. For the regional analysis, I also had to exclude 27 outbreaks because they could not be assigned to one of the 50 U.S. states.
 
-Since my analysis is mainly descriptive, I can see how the patterns changed over time, but I cannot explain why these changes happened. It would be interesting to include other information, such as climate, population size, and water use, in a future analysis.
+The chi-square tests assume that individual outbreak observations are independent. However, outbreaks reported within the same state may share similar environmental conditions or reporting practices. Although Cramer's V is higher in recent decades, I do not formally test whether the strength of the regional association changes over time.
+
+The sensitivity analysis excluding Utah helps assess its influence on the regional findings. However, the available data do not explain why Utah reported a large number of untreated recreational water outbreaks. It is difficult to determine whether this pattern reflects actual differences in outbreaks or differences in reporting practices.
 
 ## Conclusion
 
-This analysis shows that the distribution of reported waterborne outbreaks changed substantially from 1971 to 2023. The percentage of drinking water outbreaks decreased from about 84% in the 1970s to 29% in the 2020s, while treated recreational water became the most common exposure type in the last three decades. The regional analysis showed a similar decline in the percentage of drinking water outbreaks across all four regions, but the patterns of recreational water outbreaks varied by region. In particular, the percentage of untreated recreational water outbreaks increased sharply in the West in the 2020s. These findings suggest that looking at the overall trend alone may not fully capture the differences between geographic regions.
+This analysis shows that the distribution of reported waterborne outbreaks changed substantially from 1971 to 2023. The percentage of drinking water outbreaks decreased from about 84% in the 1970s to 29% in the 2020s, while treated recreational water became the most common exposure type in the last three decades. The regional analysis showed a similar decline in the percentage of drinking water outbreaks across all four regions, but the patterns of recreational water outbreaks varied by region. The statistical analysis also showed significant regional differences, with stronger observed associations in recent decades.
+
+In particular, the percentage of untreated recreational water outbreaks increased sharply in the West in the 2020s. After excluding Utah, this percentage decreased from 59.3% to 30.8% but remained higher than those in the other three regions. These findings suggest that looking at the overall trend alone may not fully capture important geographic differences. Examining both overall trends and regional patterns provides a more complete understanding of changes in water exposure types over time.
 
 ## AI Use Disclosure
 
@@ -347,6 +631,12 @@ I used ChatGPT (GPT-6.2) to help with this analysis, including refining my resea
 7.  "How to flip the barplot in R?"
 8.  "When I hover over a point in my interactive plot, the exposure_type appears twice. How can I remove one of them?"
 9.  "Can you help me make my writing more concise while keeping an academic writing style?"
+10.  "What statistical methods can I use to assess whether regional differences are meaningful?"
+11.  "What does Cramer's V tell us about the association?"
+12.  "How to check whether the expected counts satisfy the requirements for a chi-square test?"
+13.  "How to perform chi-square tests with Monte Carlo simulated p-values in R?"
+14.  "Do I need to adjust the p-values when conducting multiple hypothesis tests?"
+15.  "How to make the table looks good in R?"
 
 ## References
 

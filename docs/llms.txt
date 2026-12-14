@@ -33,15 +33,20 @@ notable patterns:
   approximately 84% in the 1970s to 29% in the 2020s.
 - Treated recreational water became the most common exposure type in the
   last three decades.
-- Patterns of recreational water outbreaks varied across geographic
+- Statistically significant regional differences in water exposure types
+  were found, with stronger observed associations in recent decades.
+- During 2020–2023, untreated recreational water accounted for 59.3% of
+  reported outbreaks in the West, compared with 13.4% across all four
   regions.
-- The proportion of untreated recreational water outbreaks increased
-  sharply in the West in the 2020s.
+- A sensitivity analysis excluding Utah reduced this percentage in the
+  West from 59.3% to 30.8%, suggesting that Utah substantially
+  influenced the regional pattern but did not fully explain it.
 
-![Changes in Water Exposure Types Across
+These findings suggest that combining all regions into a single summary
+may hide important geographic differences. The regional analysis
+included 3,079 outbreaks reported across the 50 U.S. states. ![Changes
+in Water Exposure Types Across
 Decades](reference/figures/waterborne-trends.png)
-
-Changes in Water Exposure Types Across Decades
 
 ### Explore the Analysis
 
